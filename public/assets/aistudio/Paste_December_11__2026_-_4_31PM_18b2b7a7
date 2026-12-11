@@ -1,0 +1,1242 @@
+
+# MASTER WEBSITE DESIGN PROMPT
+## PRIZMA ACADEMY – PREMIUM ONLINE FOREIGN LANGUAGE LEARNING WEBSITE
+
+### 1. ROLE & CREATIVE DIRECTION
+
+Act as an award-winning website designer, creative director, senior UI/UX specialist, branding expert, and senior React developer.
+
+Your task is to recreate the visual structure, design language, layout hierarchy, navigation experience, and content presentation of:
+
+**Reference website:** https://paintkraft.in/
+
+Build a completely new website for:
+
+**Brand:** Prizma Academy  
+**Official website:** https://prizmaacademy.com/
+
+The objective is to reproduce the Paintkraft website's overall design experience as faithfully as possible while transforming its entire business concept into a premium online foreign language education website.
+
+Do not create a generic education template.
+
+Study the reference website carefully before implementation. Inspect its desktop and mobile layouts, header, promotional banner, navigation, hero composition, service sections, cards, spacing, image treatment, background colours, buttons, forms, footer, and responsive behaviour.
+
+Recreate those layout patterns and visual proportions using original Prizma Academy branding, content, imagery, and video assets.
+
+**The result should look like the Paintkraft website's design language has been professionally redesigned for Prizma Academy.**
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use:
+
+- React
+- ReactDOM
+- TypeScript
+- Vite
+- Tailwind CSS
+- HTML5 video
+- Custom CSS
+- Native JavaScript animations
+
+Avoid unnecessary UI libraries.
+
+Create reusable components, maintainable code, and a scalable architecture.
+
+Use React functional components and custom hooks.
+
+---
+
+# 3. REFERENCE WEBSITE STRUCTURE TO REPLICATE
+
+Study Paintkraft.in and reproduce its core homepage structure.
+
+Follow this visual sequence:
+
+1. Slim promotional top bar.
+2. Main navigation with logo and dropdown menus.
+3. Full-width hero section with prominent imagery and CTA.
+4. Trust and introductory information.
+5. Service-category card section.
+6. Brand/category navigation area.
+7. Statistics and credibility section.
+8. How-it-works process section.
+9. Feature and benefit sections.
+10. Promotional enquiry section.
+11. Lead-generation form.
+12. Detailed footer with contact information and navigation.
+
+Adapt the painting website's service-based presentation to language courses and educational offerings.
+
+Use similar content density, section spacing, visual hierarchy, button placement, image proportions, and navigation patterns.
+
+Do not use Paintkraft's logo, business content, painting photographs, branding, or proprietary assets.
+
+---
+
+# 4. BRAND IDENTITY
+
+### Brand Name
+
+PRIZMA ACADEMY
+
+### Main Brand Message
+
+**Learn a New Language. Open a New World.**
+
+### Supporting Headline
+
+Master German, French, Spanish & Italian with Expert Online Trainers.
+
+### Brand Personality
+
+- Professional.
+- International.
+- Welcoming.
+- Premium.
+- Educational.
+- Modern.
+- Trustworthy.
+- Career-oriented.
+
+### Suggested Colour Palette
+
+Create a sophisticated visual identity:
+
+| Colour | Hex |
+|---|---|
+| Primary Navy | #14213D |
+| Deep Blue | #1B2D4F |
+| Teal | #2A9D8F |
+| Golden Yellow | #FCA311 |
+| Light Background | #F8F7F3 |
+| White | #FFFFFF |
+| Dark Text | #1C2430 |
+| Muted Grey | #E5E5E5 |
+
+Use navy and white as the primary colours, with golden yellow and teal for important visual accents.
+
+Keep the colour system consistent throughout the website.
+
+---
+
+# 5. TOP PROMOTIONAL BANNER
+
+Replicate the slim promotional strip displayed at the top of Paintkraft's reference website.
+
+Create a full-width top announcement bar.
+
+Suggested text:
+
+**ONLINE FOREIGN LANGUAGE COURSES | LIVE TRAINING | FLEXIBLE LEARNING**
+
+Add a small CTA on the right:
+
+**Explore Courses →**
+
+Design requirements:
+
+- Slim horizontal strip.
+- High-contrast typography.
+- Professional background colour.
+- Responsive alignment.
+- Subtle hover treatment.
+- No unnecessary animations.
+
+Do not invent discounts or promotional offers.
+
+---
+
+# 6. HEADER & NAVIGATION DESIGN
+
+Recreate Paintkraft's logo-led horizontal navigation style.
+
+### Left Side
+
+Display the Prizma Academy logo.
+
+The logo should use the original brand asset if available.
+
+Do not generate a replacement logo if the official logo can be retrieved.
+
+### Main Navigation
+
+Create the following navigation structure:
+
+**Home**
+
+**Courses**
+- German
+- French
+- Spanish
+- Italian
+
+**Learning Modes**
+- Focused 1-to-1 Training
+- Live Virtual Training
+- Corporate Group Training
+
+**Learning Levels**
+- A1 Beginner
+- A2 Elementary
+- B1 Intermediate
+- B2 Upper Intermediate
+- C1 Advanced
+- C2 Proficiency
+
+Display the levels according to the current availability of each language course.
+
+**About Us**
+
+**Blog**
+
+**Contact Us**
+
+### Right-Side Buttons
+
+Primary CTA:
+
+**BOOK A DEMO**
+
+Secondary CTA:
+
+**PAY NOW**
+
+The Pay Now button must use the existing configured payment link from Prizma Academy's website. Do not invent a payment URL.
+
+### Dropdown Behaviour
+
+Replicate the reference website's structured navigation dropdowns.
+
+On desktop:
+
+- Dropdown opens on hover and click.
+- Smooth transitions.
+- Clear category hierarchy.
+- Proper alignment.
+- High-quality spacing.
+
+On mobile:
+
+- Hamburger navigation.
+- Accordion-style course categories.
+- Touch-friendly interactions.
+- Fixed or sticky CTA where appropriate.
+
+---
+
+# 7. HERO SECTION – FULL-WIDTH VIDEO EXPERIENCE
+
+This is the most important section.
+
+Create a visually powerful, full-width hero similar in composition and visual hierarchy to Paintkraft's main banner, but use a cinematic educational video instead of painting-related imagery.
+
+### HERO VIDEO CONCEPT
+
+Show working professionals learning a foreign language virtually in front of their laptops.
+
+The video should communicate:
+
+- Professionals attending online German classes.
+- A learner sitting at a modern work desk with a laptop.
+- A trainer teaching through a video call.
+- Two professionals practising German conversations virtually.
+- A live online learning environment.
+- Students making notes while listening to a language trainer.
+- A professional confidently speaking during an online class.
+
+### Video Art Direction
+
+Use premium cinematic footage.
+
+Visual characteristics:
+
+- Modern home office environments.
+- Natural daylight.
+- Professional learners aged approximately 23–40.
+- Contemporary laptops.
+- Authentic virtual classroom interactions.
+- Subtle European-inspired educational atmosphere.
+- Professional but approachable expressions.
+- High-quality cinematography.
+- Soft depth of field.
+- Natural movement.
+
+Avoid generic stock-footage collages.
+
+The video should look like a premium education brand commercial.
+
+### Video Behaviour
+
+- Full-width background video.
+- Desktop autoplay.
+- Muted.
+- Plays inline.
+- Seamless loop.
+- Optimized MP4 or WebM.
+- Poster image fallback.
+- Mobile-optimized alternative.
+- Lazy loading where appropriate.
+- Dark overlay for readable text.
+
+Use video footage with a sufficiently stable composition so that text remains readable.
+
+Do not place AI-generated unreadable text inside the video.
+
+All headlines and buttons must be HTML text elements placed over the video.
+
+### Hero Headline
+
+**MASTER A NEW LANGUAGE.  
+UNLOCK GLOBAL OPPORTUNITIES.**
+
+Supporting headline:
+
+Learn German, French, Spanish and Italian online with expert trainers, interactive classes, and flexible learning options.
+
+### CTA Buttons
+
+Primary:
+
+**Explore Courses**
+
+Secondary:
+
+**Book a Demo**
+
+Optional small supporting line:
+
+Suitable for Students, Working Professionals and Global Language Learners.
+
+### Trust Indicators
+
+Place three premium trust badges near the CTA:
+
+- 10K+ Students.
+- 4.9 Google Rating.
+- 15 Years of Experience.
+
+Use the figures currently displayed on Prizma Academy's website. Verify them before publishing.
+
+### Design Treatment
+
+- Use Paintkraft's overall hero layout and proportions.
+- Large expressive heading.
+- High-impact visual background.
+- Clear CTA positioning.
+- Strong contrast.
+- Appropriate white space.
+- Rounded CTA buttons.
+- Responsive desktop and mobile composition.
+
+---
+
+# 8. COURSE DISCOVERY SECTION
+
+Adapt Paintkraft's service-category presentation into a premium language-course discovery section.
+
+Section headline:
+
+**CHOOSE YOUR LANGUAGE. START YOUR JOURNEY.**
+
+Supporting copy:
+
+Explore structured online language programmes designed to support your personal, academic, and professional goals.
+
+Create four attractive course cards.
+
+### CARD 1 – GERMAN
+
+Title:
+
+**German Language Course**
+
+Description:
+
+Learn German through structured online sessions, guided practice, and expert trainer support.
+
+Display:
+
+6 Levels
+
+CTA:
+
+Explore German →
+
+Link to the existing German course page.
+
+### CARD 2 – FRENCH
+
+Title:
+
+**French Language Course**
+
+Description:
+
+Develop your French communication skills through interactive online learning.
+
+Display:
+
+6 Levels
+
+CTA:
+
+Explore French →
+
+### CARD 3 – SPANISH
+
+Title:
+
+**Spanish Language Course**
+
+Description:
+
+Build your Spanish language skills and improve your ability to communicate in everyday situations.
+
+Display:
+
+6 Levels
+
+CTA:
+
+Explore Spanish →
+
+### CARD 4 – ITALIAN
+
+Title:
+
+**Italian Language Course**
+
+Description:
+
+Discover Italian through structured vocabulary, grammar, and practical communication training.
+
+Display:
+
+6 Levels
+
+CTA:
+
+Explore Italian →
+
+### Visual Design
+
+Replicate the reference site's service card structure.
+
+Use:
+
+- Large photographic cards.
+- Elegant heading typography.
+- Rounded image corners.
+- Clean content hierarchy.
+- Short descriptions.
+- Hover elevation.
+- Smooth image transitions.
+- Clear CTA buttons.
+
+Use authentic language-learning imagery.
+
+---
+
+# 9. COURSE FINDER – REPLACE THE PAINTING QUOTATION CALCULATOR
+
+Create a high-conversion interactive course enquiry section inspired by Paintkraft's quotation calculator.
+
+Instead of calculating painting costs, build a personalised language-course enquiry finder.
+
+Section headline:
+
+**FIND THE RIGHT LANGUAGE COURSE FOR YOUR GOALS.**
+
+Supporting copy:
+
+Tell us what you want to learn. Our team will help you explore a suitable course and learning format.
+
+### Form Fields
+
+**1. Select Your Language**
+- German
+- French
+- Spanish
+- Italian
+
+**2. Select Your Current Level**
+- Beginner
+- Elementary
+- Intermediate
+- Upper Intermediate
+- Advanced
+- Not Sure
+
+**3. What Is Your Learning Goal?**
+- Study Abroad
+- Career Growth
+- Working Abroad
+- Professional Development
+- Personal Interest
+- Exam Preparation
+
+**4. Preferred Training Mode**
+- Focused 1-to-1 Training
+- Live Virtual Training
+- Corporate Group Training
+
+**5. Preferred Schedule**
+- Morning
+- Afternoon
+- Evening
+- Weekend
+
+**6. Contact Information**
+- Full Name
+- Phone Number
+- Email Address
+
+CTA:
+
+**GET COURSE GUIDANCE**
+
+After successful submission:
+
+- Store the enquiry in the configured backend or CRM.
+- Display a success message.
+- Provide a WhatsApp contact option.
+- Do not display fabricated pricing.
+- Validate all inputs.
+- Include privacy consent.
+
+Make this section look like a premium interactive enquiry calculator rather than a generic contact form.
+
+---
+
+# 10. ABOUT PRIZMA ACADEMY SECTION
+
+Adapt the reference website's trust-building and service introduction layout.
+
+Headline:
+
+**YOUR PARTNER IN GLOBAL LANGUAGE LEARNING.**
+
+Content:
+
+Prizma Academy is a foreign language institute providing online language education for learners interested in studying abroad, working internationally, communicating across cultures, and developing new skills.
+
+Our approach focuses on accessible language learning, expert trainers, interactive classes, and structured progression.
+
+### Our Mission
+
+Empower individuals to communicate confidently in a globalized world through accessible, high-quality foreign language education that fosters cultural understanding and unlocks opportunities.
+
+### Our Vision
+
+Become a premier foreign language institute known for innovative teaching, expert trainers, and shaping global citizens.
+
+Create a split-screen layout:
+
+Left:
+- About content.
+- Mission and vision.
+- CTA.
+
+Right:
+- Professional online learning photograph or video.
+- Floating educational details.
+- Subtle motion effects.
+
+Use the visual composition of the reference site's explanatory sections.
+
+---
+
+# 11. TRUST & CREDIBILITY SECTION
+
+Create a wide statistic strip inspired by Paintkraft's numerical proof-point section.
+
+Display the following current website figures:
+
+**10K+**  
+Enrolled Students
+
+**4.9**  
+Google Rating
+
+**15**  
+Years of Experience
+
+**1,600+**  
+Reviews
+
+Use animated number counters.
+
+Each metric should be displayed with a clear label and visually consistent styling.
+
+Make sure the figures are verified against the live website before production.
+
+Avoid invented performance claims.
+
+---
+
+# 12. TRAINING DELIVERY MODES
+
+Create a section inspired by Paintkraft's multiple service-category cards.
+
+Headline:
+
+**LEARN YOUR WAY. CHOOSE YOUR TRAINING STYLE.**
+
+Display three large service cards.
+
+### 01 – FOCUSED 1-TO-1 TRAINING
+
+Description:
+
+Achieve focused learning with a dedicated trainer, personalised guidance, and custom dates.
+
+Image:
+
+A professional learner attending a private online language lesson with a trainer through a laptop.
+
+CTA:
+
+Explore 1-to-1 Training.
+
+### 02 – LIVE VIRTUAL TRAINING
+
+Description:
+
+Join instructor-led online sessions and participate in interactive learning from anywhere.
+
+Image:
+
+A virtual classroom with a language instructor and multiple learners attending online.
+
+CTA:
+
+Explore Live Classes.
+
+### 03 – CORPORATE GROUP TRAINING
+
+Description:
+
+Cost-effective and customised instructor-led training for corporate teams and enterprises.
+
+Image:
+
+Corporate employees participating in an online or onsite language training session.
+
+CTA:
+
+Explore Corporate Training.
+
+Maintain the reference website's card proportions, imagery hierarchy, and spacing.
+
+---
+
+# 13. CEFR LANGUAGE LEVELS SECTION
+
+Headline:
+
+**FROM YOUR FIRST WORD TO ADVANCED FLUENCY.**
+
+Supporting copy:
+
+Progress through structured language learning based on the Common European Framework of Reference for Languages.
+
+Create six elegant learning-level cards:
+
+| Level | Title |
+|---|---|
+| A1 | Beginner |
+| A2 | Elementary |
+| B1 | Intermediate |
+| B2 | Upper Intermediate |
+| C1 | Advanced |
+| C2 | Proficiency |
+
+Show course levels according to the actual availability for each language.
+
+Each card should include:
+
+- Level name.
+- Short learning description.
+- Key communication goals.
+- Explore level button.
+
+Use a horizontal scrollable layout on desktop and a responsive card grid on mobile.
+
+---
+
+# 14. FEATURES SECTION
+
+Headline:
+
+**WHY LEARN WITH PRIZMA ACADEMY?**
+
+Use a visually rich section following Paintkraft's feature/benefit presentation.
+
+Display ten features from the official website.
+
+**01 – Flexible Learning Schedule**
+
+Balance learning with professional and personal commitments.
+
+**02 – Certified Expert Trainers**
+
+Learn with experienced language professionals.
+
+**03 – Interactive Live Classes**
+
+Participate in real-time virtual sessions.
+
+**04 – Comprehensive Study Materials**
+
+Use e-books, audio lessons, practice exercises, and videos.
+
+**05 – Four Language Skills**
+
+Develop speaking, listening, reading, and writing.
+
+**06 – Affordable and Accessible Learning**
+
+Learn from home or office.
+
+**07 – Cultural Insights and Practice**
+
+Understand the cultural context of language communication.
+
+**08 – Progress Tracking and Assessments**
+
+Use quizzes, assignments, and progress reports.
+
+**09 – Certificate of Completion**
+
+Receive a course completion certificate after successful completion.
+
+**10 – Global Community and Networking**
+
+Connect with learners and expand cultural understanding.
+
+Design:
+
+- Sophisticated icon boxes.
+- Clean white or ivory background.
+- Teal and navy accents.
+- Consistent card alignment.
+- Subtle animations.
+- Mobile-friendly layout.
+
+---
+
+# 15. BENEFITS SECTION
+
+Headline:
+
+**A NEW LANGUAGE CAN OPEN NEW POSSIBILITIES.**
+
+Create a premium editorial-style grid.
+
+Include:
+
+### Career Opportunities
+
+Develop language skills that can support international career opportunities.
+
+### Better Communication
+
+Communicate with people from different language and cultural backgrounds.
+
+### Cultural Awareness
+
+Explore different cultures and understand global perspectives.
+
+### Study Abroad
+
+Build language proficiency for academic goals and international education.
+
+### Travel with Confidence
+
+Improve communication during international travel.
+
+### Professional Confidence
+
+Develop confidence in professional and everyday conversations.
+
+Use original lifestyle imagery and meaningful visual storytelling.
+
+---
+
+# 16. HOW IT WORKS SECTION
+
+Recreate Paintkraft's numbered process section.
+
+Headline:
+
+**YOUR LANGUAGE LEARNING JOURNEY STARTS HERE.**
+
+Create six steps.
+
+### 01 – Share Your Learning Goals
+
+Tell us which language you want to learn and why.
+
+### 02 – Choose Your Language
+
+Explore German, French, Spanish, or Italian.
+
+### 03 – Select Your Level
+
+Identify your current proficiency or start with beginner training.
+
+### 04 – Choose Your Training Mode
+
+Select focused 1-to-1, live virtual, or corporate group training.
+
+### 05 – Start Learning
+
+Attend structured classes with trainer guidance and practice.
+
+### 06 – Track Your Progress
+
+Strengthen your language skills through assignments, assessments, and revision.
+
+### Visual Presentation
+
+- Numbered vertical or horizontal timeline.
+- Large numbers.
+- Supporting icons.
+- Connecting lines.
+- Clear descriptions.
+- Scroll-triggered animations.
+
+Match the professional process presentation of the reference website.
+
+---
+
+# 17. GERMAN COURSE HIGHLIGHT SECTION
+
+Give the German programme special visual importance.
+
+Headline:
+
+**MAKE GERMAN YOUR NEXT SUPERPOWER.**
+
+Supporting copy:
+
+Start your German learning journey with structured online training designed for beginners, students, professionals, and learners with international goals.
+
+Display:
+
+- German A1
+- German A2
+- German B1
+- German B2
+- German C1
+- German C2
+
+Use only currently available course-level details from the official German course pages.
+
+### Four Skill Areas
+
+Speaking  
+Listening  
+Reading  
+Writing
+
+### Additional Course Information
+
+Show:
+
+- Live interactive sessions.
+- Flexible morning, evening, or weekend schedules where available.
+- Recorded sessions for revision.
+- Structured study materials.
+- Practical conversation exercises.
+- German examination preparation.
+
+Clearly distinguish Prizma Academy's course completion certificate from external examination certificates issued by organisations such as Goethe, TestDaF, and TELC.
+
+CTA:
+
+**EXPLORE GERMAN COURSES**
+
+---
+
+# 18. BLOG SECTION
+
+Replicate the reference website's content-card presentation using an editorial blog layout.
+
+Headline:
+
+**EXPLORE. LEARN. DISCOVER MORE.**
+
+Show the latest three or four genuine articles from:
+
+https://prizmaacademy.com/blog/
+
+Each card must include:
+
+- Authentic blog image.
+- Original article title.
+- Category.
+- Short excerpt.
+- Read More button.
+
+Do not invent blog URLs, images, article titles, or publication dates.
+
+Use the website's actual blog feed or CMS/API if available.
+
+---
+
+# 19. ENQUIRY SECTION – CONTACT LEAD GENERATION
+
+Create a strong CTA section inspired by the Paintkraft lead form.
+
+Headline:
+
+**READY TO START YOUR LANGUAGE LEARNING JOURNEY?**
+
+Supporting text:
+
+Speak with the Prizma Academy team and find a language course that fits your learning goals.
+
+### Form Fields
+
+- Name.
+- Phone.
+- Email.
+- Course Selection.
+- Current Language Level.
+- Preferred Training Mode.
+- Preferred Timing.
+- Message.
+
+CTA:
+
+**SEND MY ENQUIRY**
+
+Include a WhatsApp option.
+
+Contact information:
+
+Phone: +91 9538 608 484
+
+Email: info@prizmaacademy.com
+
+Location: Kalyan Nagar, Bangalore.
+
+Use the actual contact destinations configured on the official website.
+
+---
+
+# 20. FAQ SECTION
+
+Create a clean accordion-style FAQ section.
+
+Use authentic answers from the existing Prizma Academy website.
+
+Suggested topics:
+
+1. Who can join Prizma Academy's online language courses?
+2. Which languages are available?
+3. Are online classes live or recorded?
+4. Are the courses suitable for working professionals?
+5. What German levels are available?
+6. Are flexible class timings available?
+7. Is one-to-one training available?
+8. Are study materials included?
+9. Will students receive a completion certificate?
+10. How can I book a demo?
+
+Use smooth accordion animations and keyboard accessibility.
+
+---
+
+# 21. FOOTER
+
+Recreate the reference website's detailed multi-column footer.
+
+### Column 1 – Brand
+
+PRIZMA ACADEMY
+
+Learn a Language. Connect with the World.
+
+### Column 2 – Quick Links
+
+- Home.
+- About Us.
+- Courses.
+- Learning Modes.
+- Blog.
+- Contact Us.
+
+### Column 3 – Courses
+
+- German.
+- French.
+- Spanish.
+- Italian.
+
+### Column 4 – Contact
+
+Phone: +91 9538 608 484
+
+Email: info@prizmaacademy.com
+
+Location: Bangalore, India.
+
+### Social Media
+
+Display only verified official social links.
+
+### Legal Links
+
+- Privacy Policy.
+- Refund Policy.
+- Terms of Services.
+- Sitemap.
+
+Copyright:
+
+© Prizma Academy.
+
+---
+
+# 22. VISUAL DESIGN RULES
+
+The final visual experience must retain the Paintkraft reference website's design structure.
+
+Pay particular attention to:
+
+- Header height.
+- Promotional banner height.
+- Navigation spacing.
+- Hero section proportions.
+- Full-width section alignment.
+- Content width.
+- Card dimensions.
+- Image-to-text proportions.
+- CTA button styling.
+- Section backgrounds.
+- Vertical spacing.
+- Enquiry form arrangement.
+- Footer column layout.
+
+Do not randomly change the section order.
+
+Do not redesign everything using generic SaaS cards.
+
+The website must look cohesive and professionally adapted from the reference.
+
+Use original educational photography and video.
+
+---
+
+# 23. VIDEO ASSET REQUIREMENTS
+
+The hero video must be designed specifically for Prizma Academy.
+
+Required footage:
+
+1. A working professional studying German through a laptop.
+2. A trainer conducting a virtual German lesson.
+3. A learner participating in a live conversation.
+4. Two or more professionals attending a virtual classroom.
+5. A close-up of a professional taking language-learning notes.
+6. A learner smiling after a successful online practice session.
+
+Use a visually coherent colour grade across all footage.
+
+Video specifications:
+
+- 1920 × 1080 minimum.
+- 16:9.
+- MP4 or WebM.
+- Muted.
+- Seamless loop.
+- Fast initial load.
+- Optimized video compression.
+- Poster image fallback.
+
+Use a dark overlay behind hero text.
+
+Keep the hero headline and CTA visible at all times.
+
+---
+
+# 24. RESPONSIVE DESIGN
+
+Desktop:
+
+Recreate Paintkraft's wide navigation, wide hero, multi-column cards, horizontal process, and spacious footer.
+
+Tablet:
+
+Use adjusted navigation and two-column cards.
+
+Mobile:
+
+- Compact announcement strip.
+- Responsive logo and hamburger navigation.
+- Optimized hero video or poster.
+- Readable headline.
+- Full-width CTA buttons where necessary.
+- Single-column course cards.
+- Touch-friendly form inputs.
+- Collapsible navigation.
+- Vertical process timeline.
+- Stacked footer.
+
+Test at:
+
+1920px, 1440px, 1280px, 1024px, 768px, 430px, 390px, and 360px.
+
+No horizontal scrolling or overflow.
+
+---
+
+# 25. SEO & TECHNICAL REQUIREMENTS
+
+Implement:
+
+- Semantic HTML5.
+- Proper H1/H2/H3 hierarchy.
+- Unique page title.
+- Meta descriptions.
+- Open Graph tags.
+- Canonical URLs.
+- Descriptive image alt text.
+- Internal course links.
+- Course structured data.
+- EducationalOrganization schema.
+- Breadcrumb structured data.
+- FAQ schema only when matching FAQ content is visibly present and eligible.
+- Optimized images.
+- Lazy loading.
+- Responsive video loading.
+- Fast page performance.
+- Accessibility.
+- Keyboard navigation.
+- Form validation.
+- Secure form submission.
+
+Suggested homepage SEO title:
+
+Prizma Academy | Online German, French, Spanish & Italian Courses
+
+Suggested meta description:
+
+Learn German, French, Spanish and Italian online with expert trainers at Prizma Academy. Explore live interactive classes, flexible learning schedules, and personalised language training.
+
+---
+
+# 26. REQUIRED PROJECT STRUCTURE
+
+Use modular React components.
+
+```text
+src/
+│
+├── components/
+│   ├── AnnouncementBar.tsx
+│   ├── Header.tsx
+│   ├── Navigation.tsx
+│   ├── MegaMenu.tsx
+│   ├── HeroVideo.tsx
+│   ├── HeroContent.tsx
+│   ├── CourseFinder.tsx
+│   ├── CourseCategories.tsx
+│   ├── AboutSection.tsx
+│   ├── StatisticsSection.tsx
+│   ├── TrainingModes.tsx
+│   ├── LanguageLevels.tsx
+│   ├── FeaturesSection.tsx
+│   ├── BenefitsSection.tsx
+│   ├── ProcessSection.tsx
+│   ├── GermanHighlight.tsx
+│   ├── BlogSection.tsx
+│   ├── EnquiryForm.tsx
+│   ├── FAQSection.tsx
+│   ├── WhatsAppButton.tsx
+│   └── Footer.tsx
+│
+├── hooks/
+│   ├── useHeroVideo.ts
+│   └── useScrollAnimation.ts
+│
+├── assets/
+│   ├── images/
+│   └── videos/
+│
+├── pages/
+│   ├── Home.tsx
+│   ├── Courses.tsx
+│   ├── About.tsx
+│   └── Contact.tsx
+│
+├── App.tsx
+├── index.css
+└── main.tsx
+```
+
+---
+
+# 27. FINAL QUALITY CHECK
+
+Before completing the project:
+
+1. Compare the desktop implementation with Paintkraft.in.
+2. Compare the mobile implementation with Paintkraft.in.
+3. Check navigation dropdowns.
+4. Check the hero video and fallback image.
+5. Test all course links.
+6. Test the course finder.
+7. Test the enquiry form.
+8. Test the WhatsApp and phone links.
+9. Check spelling and content accuracy.
+10. Verify every CTA works.
+11. Verify contact details.
+12. Verify the course statistics against the live site.
+13. Check responsive layout.
+14. Optimize loading speed.
+15. Check accessibility and keyboard navigation.
+
+Do not leave dummy links, broken forms, empty cards, or placeholder buttons in the final implementation.
+
+---
+
+# FINAL CREATIVE DIRECTION
+
+The finished website must combine the design structure of Paintkraft with the educational identity of Prizma Academy.
+
+**Replicate the reference's layout and visual hierarchy. Transform the entire content, imagery, navigation, and functionality for language education.**
+
+The hero video showing working professionals learning virtually through laptops must be the main visual attraction.
+
+The website should communicate:
+
+- Professional online language education.
+- Expert-led learning.
+- Flexible online training.
+- Multiple language programmes.
+- International career and study opportunities.
+- Easy course discovery.
+- Simple demo booking.
+
+### FINAL BRAND MESSAGE
+
+**PRIZMA ACADEMY**
+
+LEARN A LANGUAGE.  
+CONNECT WITH THE WORLD.  
+OPEN NEW POSSIBILITIES.
+
+**Primary CTA: BOOK A DEMO**
+
+**Secondary CTA: EXPLORE COURSES**
+
+### DEVELOPMENT INSTRUCTION
+
+Build the complete functional website, not just a homepage mockup.
+
+Preserve the reference website's structural design patterns while making Prizma Academy's website visually original, responsive, premium, and conversion-focused.

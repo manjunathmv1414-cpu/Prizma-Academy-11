@@ -1,0 +1,6 @@
+{
+  "name": "Prizma Academy",
+  "description": "Learn German, French, Spanish and Italian online with expert trainers at Prizma Academy. Explore live interactive classes, flexible learning schedules, and personalised language training.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
