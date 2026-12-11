@@ -1,4 +1,5 @@
 import { BENEFITS } from '../data/prizmaData';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 export function BenefitsSection() {
@@ -33,7 +34,7 @@ export function BenefitsSection() {
 
             <div className="mt-7 rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white">
               <img
-                src="/src/assets/images/course_italian_study_1796986989773.jpg"
+                src={MEDIA_ASSETS.courseItalianStudy}
                 alt="Learner developing international language confidence at a sunlit desk"
                 referrerPolicy="no-referrer"
                 loading="lazy"

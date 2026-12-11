@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, Check, Ear, Info, Mic, PenTool } from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 import { GERMAN_HIGHLIGHT_INFO, type CEFRCode } from '../data/prizmaData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
@@ -108,7 +109,7 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
           <div className="lg:col-span-5 flex flex-col justify-between bg-[#1B2D4F] rounded-2xl border border-white/10 overflow-hidden">
             <div className="aspect-[16/10] overflow-hidden">
               <img
-                src="/src/assets/images/course_german_study_1796986982842.jpg"
+                src={MEDIA_ASSETS.courseGermanStudy}
                 alt="German study workspace overlooking classical European architecture"
                 referrerPolicy="no-referrer"
                 loading="lazy"

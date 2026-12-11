@@ -1,4 +1,5 @@
 import { ArrowRight, Compass, Eye } from 'lucide-react';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 interface AboutSectionProps {
@@ -93,7 +94,7 @@ export function AboutSection({ onLearnMore, onBookDemo }: AboutSectionProps) {
           <div className="lg:col-span-6 flex flex-col">
             <div className="relative rounded-2xl overflow-hidden border border-[#E5E5E5] bg-[#14213D] flex-1 min-h-[360px] lg:min-h-[460px]">
               <img
-                src="/src/assets/images/hero_virtual_conversation_1796986984202.jpg"
+                src={MEDIA_ASSETS.heroVirtualConversation}
                 alt="Working professional speaking confidently during a live Prizma Academy online language session"
                 referrerPolicy="no-referrer"
                 loading="lazy"

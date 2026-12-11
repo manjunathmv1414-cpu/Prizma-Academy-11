@@ -1,3 +1,5 @@
+import { MEDIA_ASSETS } from './mediaAssets';
+
 export type PageRoute = 'home' | 'courses' | 'about' | 'contact';
 
 export type LanguageId = 'german' | 'french' | 'spanish' | 'italian';
@@ -178,7 +180,7 @@ export const COURSES: CourseItem[] = [
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore German',
-    image: '/src/assets/images/course_german_study_1796986982842.jpg',
+    image: MEDIA_ASSETS.courseGermanStudy,
     imageAlt: 'Modern study desk with laptop and German language notebook overlooking European architecture',
     officialUrl: 'https://prizmaacademy.com/german-language-course-online/',
     examPrep: ['Goethe-Zertifikat', 'TestDaF', 'TELC'],
@@ -200,7 +202,7 @@ export const COURSES: CourseItem[] = [
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore French',
-    image: '/src/assets/images/course_french_study_1796986985076.jpg',
+    image: MEDIA_ASSETS.courseFrenchStudy,
     imageAlt: 'Working professional studying French on a laptop beside sunlit Parisian-style windows',
     officialUrl: 'https://prizmaacademy.com/french-language-course-online/',
     examPrep: ['DELF', 'DALF', 'TEF / TCF'],
@@ -222,7 +224,7 @@ export const COURSES: CourseItem[] = [
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore Spanish',
-    image: '/src/assets/images/course_spanish_study_1796986984676.jpg',
+    image: MEDIA_ASSETS.courseSpanishStudy,
     imageAlt: 'Two young professionals practicing a live online Spanish conversation at a sunlit desk',
     officialUrl: 'https://prizmaacademy.com/spanish-language-course-online/',
     examPrep: ['DELE', 'SIELE'],
@@ -244,7 +246,7 @@ export const COURSES: CourseItem[] = [
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore Italian',
-    image: '/src/assets/images/course_italian_study_1796986989773.jpg',
+    image: MEDIA_ASSETS.courseItalianStudy,
     imageAlt: 'Learner attending an online Italian lesson with notebook and laptop in natural courtyard daylight',
     officialUrl: 'https://prizmaacademy.com/italian-language-course-online/',
     examPrep: ['CILS', 'CELI'],
@@ -265,7 +267,7 @@ export const TRAINING_MODES: TrainingModeItem[] = [
     description:
       'Achieve focused learning with a dedicated trainer, personalised guidance, and custom dates.',
     ctaLabel: 'Explore 1-to-1 Training',
-    image: '/src/assets/images/hero_professional_german_class_1796986980523.jpg',
+    image: MEDIA_ASSETS.heroGermanClass,
     imageAlt: 'Working professional attending a private 1-to-1 online language session through a laptop',
     bestFor: 'Working professionals & fast-track learners',
     highlights: [
@@ -281,7 +283,7 @@ export const TRAINING_MODES: TrainingModeItem[] = [
     description:
       'Join instructor-led online sessions and participate in interactive learning from anywhere.',
     ctaLabel: 'Explore Live Classes',
-    image: '/src/assets/images/hero_virtual_conversation_1796986984202.jpg',
+    image: MEDIA_ASSETS.heroVirtualConversation,
     imageAlt: 'Learner participating in an interactive live virtual language classroom with peers online',
     bestFor: 'Interactive peer practice & structured cohorts',
     highlights: [
@@ -297,7 +299,7 @@ export const TRAINING_MODES: TrainingModeItem[] = [
     description:
       'Cost-effective and customised instructor-led training for corporate teams and enterprises.',
     ctaLabel: 'Explore Corporate Training',
-    image: '/src/assets/images/course_spanish_study_1796986984676.jpg',
+    image: MEDIA_ASSETS.courseSpanishStudy,
     imageAlt: 'Corporate team members participating in a guided online language training session',
     bestFor: 'Global teams, MNCs & cross-border projects',
     highlights: [
@@ -551,7 +553,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Building consistent 20-minute daily speaking and listening habits alongside live classes.',
       'Mapping A1–B2 milestones to European work and relocation timelines.',
     ],
-    image: '/src/assets/images/hero_professional_german_class_1796986980523.jpg',
+    image: MEDIA_ASSETS.heroGermanClass,
     imageAlt: 'Working professional studying German online from a modern desk',
     url: 'https://prizmaacademy.com/blog/',
   },
@@ -566,7 +568,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'How to combine e-books, audio drills, and live conversation for balanced skill growth.',
       'Understanding external certification pathways such as Goethe, TestDaF, and TELC.',
     ],
-    image: '/src/assets/images/course_german_study_1796986982842.jpg',
+    image: MEDIA_ASSETS.courseGermanStudy,
     imageAlt: 'German study notebook and laptop on a sunlit desk',
     url: 'https://prizmaacademy.com/blog/',
   },
@@ -581,7 +583,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Progressing systematically from A1 basics to B2 workplace conversation confidence.',
       'Integrating cultural nuance into professional emails and client meetings.',
     ],
-    image: '/src/assets/images/course_french_study_1796986985076.jpg',
+    image: MEDIA_ASSETS.courseFrenchStudy,
     imageAlt: 'Professional taking French notes during an online training session',
     url: 'https://prizmaacademy.com/blog/',
   },
@@ -596,7 +598,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       'Planning realistic timelines across A1, A2, B1, and B2 before application deadlines.',
       'Using regular mock assessments and revision recordings to identify gaps early.',
     ],
-    image: '/src/assets/images/hero_virtual_conversation_1796986984202.jpg',
+    image: MEDIA_ASSETS.heroVirtualConversation,
     imageAlt: 'Learner speaking confidently during an online language conversation session',
     url: 'https://prizmaacademy.com/blog/',
   },

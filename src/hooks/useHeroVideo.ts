@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { MEDIA_ASSETS } from '../data/mediaAssets';
 
 export interface HeroScene {
   id: string;
@@ -16,7 +17,7 @@ export const HERO_SCENES: HeroScene[] = [
     chapter: '01',
     label: 'Live German Session',
     caption: 'Working professional attending an interactive 1-to-1 German session from a home office desk.',
-    image: '/src/assets/images/hero_professional_german_class_1796986980523.jpg',
+    image: MEDIA_ASSETS.heroGermanClass,
     motionClass: 'hero-motion-zoom',
     objectPosition: 'center 25%',
   },
@@ -25,7 +26,7 @@ export const HERO_SCENES: HeroScene[] = [
     chapter: '02',
     label: 'Virtual Classroom Dialogue',
     caption: 'Real-time speaking practice with an expert trainer and fellow professionals online.',
-    image: '/src/assets/images/hero_virtual_conversation_1796986984202.jpg',
+    image: MEDIA_ASSETS.heroVirtualConversation,
     motionClass: 'hero-motion-pan',
     objectPosition: 'center 22%',
   },
@@ -34,7 +35,7 @@ export const HERO_SCENES: HeroScene[] = [
     chapter: '03',
     label: 'Guided Conversation Practice',
     caption: 'Practical conversation exercises built for career mobility, exams, and everyday fluency.',
-    image: '/src/assets/images/course_spanish_study_1796986984676.jpg',
+    image: MEDIA_ASSETS.courseSpanishStudy,
     motionClass: 'hero-motion-drift',
     objectPosition: 'center 28%',
   },
