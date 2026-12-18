@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ExternalLink, Mail, MapPin, Phone, X } from 'lucide-react';
+import { MEDIA_ASSETS, MEDIA_DIMENSIONS } from '../data/mediaAssets';
 import {
   BRAND_CONTACT,
   COURSES,
@@ -14,7 +15,10 @@ interface FooterProps {
 
 type LegalTopic = 'privacy' | 'refund' | 'terms' | 'sitemap' | null;
 
-const LEGAL_COPY: Record<Exclude<LegalTopic, null>, { title: string; paragraphs: string[] }> = {
+const LEGAL_COPY: Record<
+  Exclude<LegalTopic, null>,
+  { title: string; paragraphs: string[] }
+> = {
   privacy: {
     title: 'Privacy Policy',
     paragraphs: [
@@ -26,7 +30,7 @@ const LEGAL_COPY: Record<Exclude<LegalTopic, null>, { title: string; paragraphs:
   refund: {
     title: 'Refund Policy',
     paragraphs: [
-      'Before enrolling, prospective learners are encouraged to attend a demo session and speak with our academic team to verify batch schedules and CEFR level placement.',
+      'Before enrolling, prospective learners are encouraged to attend a free demo session and speak with our academic team to verify batch schedules and CEFR level placement.',
       'Specific fee, batch transfer, and refund terms are shared transparently in writing during registration and are governed by the official policies published on prizmaacademy.com.',
       'For questions regarding an active enrollment or payment, contact +91 9538 608 484 or info@prizmaacademy.com.',
     ],
@@ -41,8 +45,8 @@ const LEGAL_COPY: Record<Exclude<LegalTopic, null>, { title: string; paragraphs:
   sitemap: {
     title: 'Website Sitemap',
     paragraphs: [
-      'Primary Pages: Home, Online Language Courses (German, French, Spanish, Italian), About Us, Blog, Contact Us.',
-      'Homepage Sections: Hero Showcase, Interactive Course Finder, Language Courses, About Prizma Academy, Track Record Statistics, Training Delivery Modes, CEFR Language Levels (A1–C2), How It Works, German Flagship Highlight, Features, Benefits, Blog, FAQs, and Contact Enquiry.',
+      'Primary Pages: Home (/), Online Language Courses (/courses/german, /courses/french, /courses/spanish, /courses/italian), About Us (/about), Contact Us (/contact).',
+      'Homepage Sections: Hero Showcase, Course Finder, Courses, About Prizma Academy, Statistics, Google Reviews, Training Modes, Pre-Enrolment Guide, Trainer Authority & Exam Boards, CEFR Levels (A1–C2), How It Works, German Flagship Highlight, Features, Benefits, Blog, FAQs, and Contact Enquiry.',
     ],
   },
 };
@@ -51,89 +55,118 @@ export function Footer({ onNavigate, onSelectCourse }: FooterProps) {
   const [legalModal, setLegalModal] = useState<LegalTopic>(null);
 
   return (
-    <footer className="bg-[#14213D] text-white border-t border-white/10">
+    <footer className="bg-[#161032] text-white border-t border-white/10 pb-20 md:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Column 1: Brand */}
           <div className="lg:col-span-4 space-y-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('home');
+              }}
               className="inline-flex items-center bg-white rounded-lg px-3.5 py-2 text-left cursor-pointer"
               aria-label="Prizma Academy Language House Home"
             >
-              <img
-                src="/assets/aistudio/PA_Logo_ff895935.png"
-                alt="Prizma Academy Language House"
-                className="h-7 w-auto object-contain select-none"
-              />
-            </button>
+              <picture>
+                <source srcSet={MEDIA_ASSETS.logoWebp} type="image/webp" />
+                <img
+                  src={MEDIA_ASSETS.logo}
+                  alt="Prizma Academy Language House"
+                  width={MEDIA_DIMENSIONS.logo.width}
+                  height={MEDIA_DIMENSIONS.logo.height}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-7 w-auto object-contain select-none"
+                />
+              </picture>
+            </a>
 
             <p className="font-display text-base font-semibold text-white/95">
-              Learn a Language. Connect with the World.
+              Speak Beyond Borders. Connect with the World.
             </p>
-            <p className="text-sm text-white/70 leading-relaxed max-w-sm">
-              Structured online German, French, Spanish, and Italian courses led by expert
-              trainers for students, working professionals, and corporate teams.
+            <p className="text-sm text-white/75 leading-relaxed max-w-sm">
+              Live online German, French, Spanish, and Italian courses led by specialist trainers
+              from Dr. Shivaram Karanth Nagar, RK Hegde Nagar, Bengaluru to learners worldwide since
+              2012.
             </p>
 
-            {/* Verified Official Social Links */}
-            <div className="pt-2 flex items-center gap-4 text-xs font-semibold">
+            {/* Verified Official Social & Google Reviews Links */}
+            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-semibold">
               {BRAND_CONTACT.social.map((item) => (
                 <a
                   key={item.name}
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-white/80 hover:text-[#FDA4AF] transition-colors"
+                  className="inline-flex items-center gap-1 text-white/80 hover:text-[#C5F42D] transition-colors"
                 >
                   <span>{item.name}</span>
                   <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
                 </a>
               ))}
+              <a
+                href={BRAND_CONTACT.googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[#C5F42D] hover:underline transition-colors"
+              >
+                <span>Google Reviews (4.9★)</span>
+                <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-bold text-[#FDA4AF] mb-4">
+            <h2 className="font-display text-sm font-bold text-[#C5F42D] mb-4">
               Quick Links
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-white/78">
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('home')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('home');
+                  }}
+                  className="hover:text-white transition-colors"
                 >
                   Home
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('about')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/about"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('about');
+                  }}
+                  className="hover:text-white transition-colors"
                 >
                   About Us
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('courses')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/courses"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('courses');
+                  }}
+                  className="hover:text-white transition-colors"
                 >
                   Courses
-                </button>
+                </a>
               </li>
               <li>
                 <button
                   type="button"
-                  onClick={() => onNavigate('home', 'training-modes')}
+                  onClick={() => onNavigate('home', 'pre-enrolment-guide')}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  Learning Modes
+                  Pre-Enrolment Guide
                 </button>
               </li>
               <li>
@@ -146,32 +179,38 @@ export function Footer({ onNavigate, onSelectCourse }: FooterProps) {
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="hover:text-white transition-colors cursor-pointer"
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }}
+                  className="hover:text-white transition-colors"
                 >
                   Contact Us
-                </button>
+                </a>
               </li>
             </ul>
           </div>
 
           {/* Column 3: Courses */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold text-[#FDA4AF] mb-4">
+            <h2 className="font-display text-sm font-bold text-[#C5F42D] mb-4">
               Courses
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm text-white/78">
               {COURSES.map((course) => (
                 <li key={course.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectCourse(course.id)}
-                    className="hover:text-white transition-colors cursor-pointer"
+                  <a
+                    href={`/courses/${course.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectCourse(course.id);
+                    }}
+                    className="hover:text-white transition-colors"
                   >
                     {course.title} (A1–C2)
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -179,16 +218,16 @@ export function Footer({ onNavigate, onSelectCourse }: FooterProps) {
 
           {/* Column 4: Contact */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-bold text-[#FDA4AF] mb-4">
+            <h2 className="font-display text-sm font-bold text-[#C5F42D] mb-4">
               Contact
-            </h3>
+            </h2>
             <ul className="space-y-3 text-sm text-white/80">
               <li>
                 <a
                   href={BRAND_CONTACT.phoneHref}
                   className="inline-flex items-center gap-2.5 hover:text-white transition-colors tabular-nums"
                 >
-                  <Phone className="w-4 h-4 text-[#2A9D8F] shrink-0" aria-hidden="true" />
+                  <Phone className="w-4 h-4 text-[#C5F42D] shrink-0" aria-hidden="true" />
                   <span>{BRAND_CONTACT.phoneDisplay}</span>
                 </a>
               </li>
@@ -197,13 +236,15 @@ export function Footer({ onNavigate, onSelectCourse }: FooterProps) {
                   href={BRAND_CONTACT.emailHref}
                   className="inline-flex items-center gap-2.5 hover:text-white transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#2A9D8F] shrink-0" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[#C5F42D] shrink-0" aria-hidden="true" />
                   <span>{BRAND_CONTACT.email}</span>
                 </a>
               </li>
               <li className="inline-flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#2A9D8F] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{BRAND_CONTACT.locationShort}</span>
+                <MapPin className="w-4 h-4 text-[#C5F42D] shrink-0 mt-0.5" aria-hidden="true" />
+                <address className="not-italic text-xs leading-relaxed text-white/78">
+                  {BRAND_CONTACT.locationFull}
+                </address>
               </li>
             </ul>
           </div>
@@ -249,39 +290,39 @@ export function Footer({ onNavigate, onSelectCourse }: FooterProps) {
       {/* Legal Policy Dialog */}
       {legalModal && (
         <div
-          className="fixed inset-0 z-50 bg-[#14213D]/70 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#161032]/75 backdrop-blur-xs flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
           onClick={() => setLegalModal(null)}
         >
           <div
-            className="bg-white text-[#1C2430] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#E5E5E5]"
+            className="bg-white text-[#161032] rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#E3E0F3]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
-              <h3 id="legal-modal-title" className="font-display text-xl font-bold text-[#14213D]">
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E3E0F3]">
+              <h3 id="legal-modal-title" className="font-display text-xl font-bold text-[#161032]">
                 {LEGAL_COPY[legalModal].title}
               </h3>
               <button
                 type="button"
                 onClick={() => setLegalModal(null)}
                 aria-label="Close legal dialog"
-                className="w-9 h-9 rounded-lg hover:bg-[#FFF5F6] inline-flex items-center justify-center text-[#14213D] cursor-pointer"
+                className="w-9 h-9 rounded-lg hover:bg-[#F4F3FA] inline-flex items-center justify-center text-[#161032] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="mt-4 space-y-3 text-sm text-[#1C2430]/80 leading-relaxed">
+            <div className="mt-4 space-y-3 text-sm text-[#161032]/80 leading-relaxed">
               {LEGAL_COPY[legalModal].paragraphs.map((text) => (
                 <p key={text}>{text}</p>
               ))}
             </div>
-            <div className="mt-6 pt-4 border-t border-[#E5E5E5] flex justify-end">
+            <div className="mt-6 pt-4 border-t border-[#E3E0F3] flex justify-end">
               <button
                 type="button"
                 onClick={() => setLegalModal(null)}
-                className="px-5 py-2.5 text-xs font-bold text-white bg-[#14213D] hover:bg-[#1B2D4F] rounded-lg cursor-pointer"
+                className="px-5 py-2.5 text-xs font-bold text-white bg-[#5B2EEA] hover:bg-[#4A21CC] rounded-lg cursor-pointer"
               >
                 Close
               </button>

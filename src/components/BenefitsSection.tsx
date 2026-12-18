@@ -10,7 +10,7 @@ export function BenefitsSection() {
       id="benefits"
       ref={ref}
       aria-labelledby="benefits-heading"
-      className={`bg-[#FFF5F6] py-16 sm:py-20 lg:py-24 border-y border-[#F3DADF] reveal-section ${
+      className={`bg-[#F4F3FA] py-16 sm:py-20 lg:py-24 border-y border-[#E3E0F3] reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
@@ -18,26 +18,29 @@ export function BenefitsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Editorial Lead Column */}
           <div className="lg:col-span-4 lg:sticky lg:top-28">
-            <p className="text-xs font-semibold text-[#DC2626] tracking-wide mb-2">
+            <p className="text-xs font-bold text-[#5B2EEA] tracking-wide mb-2">
               Real-World Outcomes
             </p>
             <h2
               id="benefits-heading"
-              className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#14213D] tracking-tight leading-tight"
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#161032] tracking-tight leading-tight"
             >
-              A New Language Can Open New Possibilities.
+              One New Language. Six Doors Wide Open.
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-[#1C2430]/75 leading-relaxed">
-              Language proficiency goes beyond vocabulary lists—it shapes your international career
-              trajectory, university applications, and cross-cultural ease.
+            <p className="mt-4 text-sm sm:text-base text-[#161032]/75 leading-relaxed">
+              Fluency compounds—transforming job interviews, university applications, international
+              friendships, and the confidence you bring into every conversation.
             </p>
 
-            <div className="mt-7 rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white">
+            <div className="mt-7 rounded-2xl overflow-hidden border border-[#E3E0F3] bg-white">
               <img
                 src={MEDIA_ASSETS.courseItalianStudy}
                 alt="Learner developing international language confidence at a sunlit desk"
+                width={760}
+                height={567}
                 referrerPolicy="no-referrer"
                 loading="lazy"
+                decoding="async"
                 className="w-full aspect-[4/3] object-cover"
               />
             </div>
@@ -48,19 +51,19 @@ export function BenefitsSection() {
             {BENEFITS.map((benefit, index) => (
               <article
                 key={benefit.title}
-                className="bg-white rounded-2xl p-7 border border-[#E5E5E5] flex flex-col justify-between"
+                className="bg-white rounded-2xl p-7 border border-[#E3E0F3] hover:border-[#5B2EEA]/40 transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs text-[#DC2626] font-semibold mb-3">
+                  <div className="flex items-center justify-between text-xs text-[#5B2EEA] font-bold mb-3">
                     <span>{benefit.category}</span>
-                    <span className="text-[#1C2430]/35 tabular-nums">
+                    <span className="text-[#161032]/35 tabular-nums">
                       0{index + 1}
                     </span>
                   </div>
-                  <h3 className="font-display text-xl font-bold text-[#14213D]">
+                  <h3 className="font-display text-xl font-bold text-[#161032]">
                     {benefit.title}
                   </h3>
-                  <p className="mt-2.5 text-sm sm:text-[15px] text-[#1C2430]/78 leading-relaxed">
+                  <p className="mt-2.5 text-sm sm:text-[15px] text-[#161032]/78 leading-relaxed">
                     {benefit.description}
                   </p>
                 </div>

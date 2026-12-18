@@ -33,7 +33,7 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
       id="levels"
       ref={ref}
       aria-labelledby="cefr-levels-heading"
-      className={`bg-[#FFF5F6] py-16 sm:py-20 lg:py-24 border-y border-[#F3DADF] reveal-section ${
+      className={`bg-[#F4F3FA] py-16 sm:py-20 lg:py-24 border-y border-[#E3E0F3] reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
@@ -41,24 +41,24 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
         {/* Heading & Language Availability Filter */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold text-[#DC2626] tracking-wide mb-2">
+            <p className="text-xs font-bold text-[#5B2EEA] tracking-wide mb-2">
               CEFR Progression Framework
             </p>
             <h2
               id="cefr-levels-heading"
-              className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#14213D] tracking-tight leading-tight"
+              className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#161032] tracking-tight leading-tight"
             >
-              From Your First Word to Advanced Fluency.
+              From Your Very First Greeting to Near-Native Command.
             </h2>
-            <p className="mt-3 text-base text-[#1C2430]/75 leading-relaxed">
-              Progress through structured language learning based on the Common European Framework
-              of Reference for Languages.
+            <p className="mt-3 text-base text-[#161032]/75 leading-relaxed">
+              Climb cleanly through all six globally benchmarked CEFR stages—so every milestone
+              counts toward university admission, visas, and global hiring.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div
-              className="inline-flex items-center p-1 bg-white border border-[#E5E5E5] rounded-lg"
+              className="inline-flex items-center p-1 bg-white border border-[#E3E0F3] rounded-lg"
               role="tablist"
               aria-label="Filter CEFR levels by language"
             >
@@ -73,8 +73,8 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
                     onClick={() => setSelectedLang(course.id)}
                     className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#DC2626] text-white'
-                        : 'text-[#1C2430]/75 hover:text-[#14213D]'
+                        ? 'bg-[#5B2EEA] text-white'
+                        : 'text-[#161032]/75 hover:text-[#161032]'
                     }`}
                   >
                     {course.name}
@@ -88,7 +88,7 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
                 type="button"
                 onClick={() => scrollByAmount('left')}
                 aria-label="Scroll levels left"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white border border-[#E5E5E5] text-[#14213D] hover:bg-[#14213D] hover:text-white transition-colors cursor-pointer"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white border border-[#E3E0F3] text-[#161032] hover:bg-[#161032] hover:text-white transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -96,7 +96,7 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
                 type="button"
                 onClick={() => scrollByAmount('right')}
                 aria-label="Scroll levels right"
-                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white border border-[#E5E5E5] text-[#14213D] hover:bg-[#14213D] hover:text-white transition-colors cursor-pointer"
+                className="w-10 h-10 inline-flex items-center justify-center rounded-lg bg-white border border-[#E3E0F3] text-[#161032] hover:bg-[#161032] hover:text-white transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -114,33 +114,35 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
           ).map((level) => (
             <article
               key={`${selectedLang}-${level.code}`}
-              className="lg:w-[320px] lg:shrink-0 lg:snap-start bg-white rounded-2xl p-6 border border-[#E5E5E5] hover:border-[#2A9D8F] transition-colors duration-150 flex flex-col justify-between"
+              className="lg:w-[320px] lg:shrink-0 lg:snap-start bg-white rounded-2xl p-6 border border-[#E3E0F3] hover:border-[#5B2EEA] transition-colors duration-150 flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-baseline justify-between pb-4 border-b border-[#E5E5E5]">
+                <div className="flex items-baseline justify-between pb-4 border-b border-[#E3E0F3]">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-display text-3xl font-extrabold text-[#14213D] tabular-nums">
+                    <span className="font-display text-3xl font-extrabold text-[#161032] tabular-nums">
                       {level.code}
                     </span>
-                    <h3 className="font-display text-base font-bold text-[#14213D]">
+                    <h3 className="font-display text-base font-bold text-[#161032]">
                       {level.title}
                     </h3>
                   </div>
-                  <span className="text-xs font-medium text-[#2A9D8F]">{level.stage}</span>
+                  <span className="text-xs font-semibold text-[#5B2EEA]">
+                    {level.stage} · {level.typicalTimeline}
+                  </span>
                 </div>
 
-                <p className="mt-4 text-sm text-[#1C2430]/78 leading-relaxed">
+                <p className="mt-4 text-sm text-[#161032]/78 leading-relaxed">
                   {level.description}
                 </p>
 
                 <div className="mt-5">
-                  <p className="text-xs font-semibold text-[#14213D] mb-2">
+                  <p className="text-xs font-semibold text-[#161032] mb-2">
                     Key Communication Goals ({activeCourse.name})
                   </p>
-                  <ul className="space-y-1.5 text-xs text-[#1C2430]/75 leading-relaxed">
+                  <ul className="space-y-1.5 text-xs text-[#161032]/75 leading-relaxed">
                     {level.goals.map((goal) => (
                       <li key={goal} className="flex items-start gap-2">
-                        <span className="text-[#DC2626] font-bold" aria-hidden="true">
+                        <span className="text-[#5B2EEA] font-bold" aria-hidden="true">
                           —
                         </span>
                         <span>{goal}</span>
@@ -150,11 +152,11 @@ export function LanguageLevels({ onExploreLevel }: LanguageLevelsProps) {
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#E5E5E5]">
+              <div className="mt-6 pt-4 border-t border-[#E3E0F3]">
                 <button
                   type="button"
                   onClick={() => onExploreLevel(level.code, selectedLang)}
-                  className="inline-flex items-center gap-2 text-xs font-bold text-[#DC2626] hover:text-[#B91C1C] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 text-xs font-bold text-[#5B2EEA] hover:text-[#4A21CC] transition-colors cursor-pointer"
                 >
                   <span>
                     Explore {activeCourse.name} {level.code}

@@ -16,24 +16,24 @@ export function FAQSection() {
       id="faq"
       ref={ref}
       aria-labelledby="faq-heading"
-      className={`bg-[#FFF5F6] py-16 sm:py-20 lg:py-24 border-y border-[#F3DADF] reveal-section ${
+      className={`bg-[#F4F3FA] py-16 sm:py-20 lg:py-24 border-y border-[#E3E0F3] reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs font-semibold text-[#DC2626] tracking-wide mb-2">
+          <p className="text-xs font-bold text-[#5B2EEA] tracking-wide mb-2">
             Frequently Asked Questions
           </p>
           <h2
             id="faq-heading"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#14213D] tracking-tight leading-tight"
+            className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#161032] tracking-tight leading-tight"
           >
-            Everything You Need to Know Before Enrolling.
+            Everything You Want to Ask Before Your First Live Class.
           </h2>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] divide-y divide-[#E5E5E5]">
+        <div className="bg-white rounded-2xl border border-[#E3E0F3] divide-y divide-[#E3E0F3]">
           {FAQS.map((faq, index) => {
             const isOpen = openId === faq.id;
             const panelId = `${faq.id}-panel`;
@@ -48,19 +48,19 @@ export function FAQSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => toggle(faq.id)}
-                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#FFF5F6]/70 transition-colors cursor-pointer"
+                    className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-[#F4F3FA]/70 transition-colors cursor-pointer"
                   >
                     <span className="flex items-baseline gap-3.5">
-                      <span className="text-xs font-bold text-[#DC2626] tabular-nums shrink-0">
+                      <span className="text-xs font-bold text-[#5B2EEA] tabular-nums shrink-0">
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className="font-display text-sm sm:text-base font-bold text-[#14213D]">
+                      <span className="font-display text-sm sm:text-base font-bold text-[#161032]">
                         {faq.question}
                       </span>
                     </span>
                     <ChevronDown
-                      className={`w-5 h-5 text-[#14213D]/60 shrink-0 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#DC2626]' : ''
+                      className={`w-5 h-5 text-[#161032]/60 shrink-0 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#5B2EEA]' : ''
                       }`}
                       aria-hidden="true"
                     />
@@ -72,7 +72,7 @@ export function FAQSection() {
                   role="region"
                   aria-labelledby={buttonId}
                   hidden={!isOpen}
-                  className="px-6 pb-6 pt-0 sm:pl-14 text-sm sm:text-[15px] text-[#1C2430]/80 leading-relaxed"
+                  className="px-6 pb-6 pt-0 sm:pl-14 text-sm sm:text-[15px] text-[#161032]/80 leading-relaxed"
                 >
                   {faq.answer}
                 </div>

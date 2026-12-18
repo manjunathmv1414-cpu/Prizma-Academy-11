@@ -31,7 +31,7 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
       id="german-highlight"
       ref={ref}
       aria-labelledby="german-highlight-heading"
-      className={`bg-[#14213D] text-white py-16 sm:py-20 lg:py-24 reveal-section ${
+      className={`bg-[#161032] text-white py-16 sm:py-20 lg:py-24 reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
@@ -40,24 +40,24 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
           {/* Left 7 Columns: Flagship German Curriculum */}
           <div className="lg:col-span-7 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#FDA4AF] tracking-wide mb-2">
+              <p className="text-xs font-semibold text-[#C5F42D] tracking-wide mb-2">
                 Flagship Language Programme
               </p>
               <h2
                 id="german-highlight-heading"
                 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight"
               >
-                Make German Your Next Superpower.
+                Make German Your Unfair Career Advantage.
               </h2>
               <p className="mt-4 text-base text-white/80 leading-relaxed max-w-2xl">
-                Start your German learning journey with structured online training designed for
-                beginners, students, professionals, and learners with international goals.
+                Built for engineers, IT specialists, nurses, and university applicants—master live
+                German from A1 through C2 with trainers who turn complex grammar into second nature.
               </p>
 
               {/* German A1–C2 Level Selector Tiles */}
               <div className="mt-8">
                 <p className="text-xs font-semibold text-white/70 mb-3">
-                  Available Online German Levels (Click a level to explore)
+                  Available Online German Levels (Click any level to explore)
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {GERMAN_LEVELS.map((item) => (
@@ -65,9 +65,9 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
                       key={item.code}
                       type="button"
                       onClick={() => onExploreGerman(item.code)}
-                      className="group text-left p-4 rounded-xl bg-[#1B2D4F] border border-white/10 hover:border-[#DC2626] transition-colors duration-150 cursor-pointer"
+                      className="group text-left p-4 rounded-xl bg-[#23194D] border border-white/10 hover:border-[#C5F42D] transition-colors duration-150 cursor-pointer"
                     >
-                      <span className="font-display text-lg font-extrabold text-[#FDA4AF] tabular-nums">
+                      <span className="font-display text-lg font-extrabold text-[#C5F42D] tabular-nums">
                         German {item.code}
                       </span>
                       <span className="block text-xs text-white/80 mt-0.5">{item.label}</span>
@@ -78,13 +78,13 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
 
               {/* Four Skill Areas */}
               <div className="mt-8 pt-7 border-t border-white/15">
-                <p className="text-xs font-semibold text-[#FDA4AF] mb-4">
+                <p className="text-xs font-semibold text-[#C5F42D] mb-4">
                   Balanced Training Across All Four Language Skills
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {FOUR_SKILLS.map(({ name, detail, Icon }) => (
                     <div key={name} className="space-y-1.5">
-                      <Icon className="w-4 h-4 text-[#FDA4AF]" aria-hidden="true" />
+                      <Icon className="w-4 h-4 text-[#C5F42D]" aria-hidden="true" />
                       <h3 className="font-display text-sm font-bold text-white">{name}</h3>
                       <p className="text-xs text-white/70 leading-relaxed">{detail}</p>
                     </div>
@@ -97,7 +97,7 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
               <button
                 type="button"
                 onClick={() => onExploreGerman()}
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-bold tracking-wide text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-lg transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-extrabold tracking-wide text-[#161032] bg-[#C5F42D] hover:bg-[#B4E619] rounded-lg transition-colors cursor-pointer"
               >
                 <span>EXPLORE GERMAN COURSES</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -106,13 +106,16 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
           </div>
 
           {/* Right 5 Columns: Course Visual, Key Highlights & Certificate Distinction */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#1B2D4F] rounded-2xl border border-white/10 overflow-hidden">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-[#23194D] rounded-2xl border border-white/10 overflow-hidden">
             <div className="aspect-[16/10] overflow-hidden">
               <img
                 src={MEDIA_ASSETS.courseGermanStudy}
                 alt="German study workspace overlooking classical European architecture"
+                width={760}
+                height={567}
                 referrerPolicy="no-referrer"
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -129,7 +132,7 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
                       className="flex items-start gap-2.5 text-sm text-white/82 leading-snug"
                     >
                       <Check
-                        className="w-4 h-4 text-[#2A9D8F] shrink-0 mt-0.5"
+                        className="w-4 h-4 text-[#C5F42D] shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <span>{point}</span>
@@ -140,7 +143,7 @@ export function GermanHighlight({ onExploreGerman }: GermanHighlightProps) {
 
               {/* Explicit Certificate Distinction */}
               <div className="mt-6 pt-5 border-t border-white/15 flex items-start gap-3 text-xs text-white/75 leading-relaxed">
-                <Info className="w-4 h-4 text-[#FDA4AF] shrink-0 mt-0.5" aria-hidden="true" />
+                <Info className="w-4 h-4 text-[#C5F42D] shrink-0 mt-0.5" aria-hidden="true" />
                 <p>
                   <strong className="text-white font-semibold">Certification Clarity:</strong>{' '}
                   Prizma Academy issues a Course Completion Certificate upon finishing your level.

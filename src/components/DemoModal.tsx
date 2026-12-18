@@ -85,21 +85,21 @@ export function DemoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#14213D]/75 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#161032]/75 backdrop-blur-xs flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="demo-modal-heading"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto border border-[#E5E5E5] shadow-2xl"
+        className="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto border border-[#E3E0F3] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#14213D] text-white px-6 py-5 flex items-center justify-between">
+        <div className="bg-[#161032] text-white px-6 py-5 flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-[#FDA4AF]">Prizma Academy</p>
+            <p className="text-xs font-semibold text-[#C5F42D]">Prizma Academy</p>
             <h2 id="demo-modal-heading" className="font-display text-xl font-bold mt-0.5">
-              Book a Live Demo Class
+              Book a Free Live Demo Class
             </h2>
           </div>
           <button
@@ -115,18 +115,18 @@ export function DemoModal({
         <div className="p-6 sm:p-7">
           {saved ? (
             <div className="py-4">
-              <div className="w-12 h-12 rounded-xl bg-[#2A9D8F]/15 text-[#2A9D8F] flex items-center justify-center mb-4">
+              <div className="w-12 h-12 rounded-xl bg-[#5B2EEA]/15 text-[#5B2EEA] flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
               </div>
-              <h3 className="font-display text-xl font-bold text-[#14213D]">
+              <h3 className="font-display text-xl font-bold text-[#161032]">
                 Demo Request Received
               </h3>
-              <p className="mt-2.5 text-sm text-[#1C2430]/80 leading-relaxed">
-                Thank you, <strong className="text-[#14213D]">{saved.fullName}</strong>. Our
+              <p className="mt-2.5 text-sm text-[#161032]/80 leading-relaxed">
+                Thank you, <strong className="text-[#161032]">{saved.fullName}</strong>. Our
                 coordinator will confirm your live {saved.language} demo session ({saved.schedule}{' '}
                 preference) shortly.
               </p>
-              <p className="mt-2 text-xs text-[#1C2430]/55 tabular-nums">
+              <p className="mt-2 text-xs text-[#161032]/55 tabular-nums">
                 Reference: {saved.id}
               </p>
               <div className="mt-6 flex flex-col sm:flex-row gap-3">
@@ -134,7 +134,7 @@ export function DemoModal({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold text-white bg-[#2A9D8F] hover:bg-[#238579] rounded-lg"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold text-[#161032] bg-[#C5F42D] hover:bg-[#B4E619] rounded-lg"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   <span>Confirm on WhatsApp</span>
@@ -145,7 +145,7 @@ export function DemoModal({
                     setSaved(null);
                     onClose();
                   }}
-                  className="px-5 py-3 text-sm font-semibold text-[#14213D] border border-[#E5E5E5] rounded-lg hover:bg-[#FFF5F6] cursor-pointer"
+                  className="px-5 py-3 text-sm font-semibold text-[#161032] border border-[#E3E0F3] rounded-lg hover:bg-[#F4F3FA] cursor-pointer"
                 >
                   Done
                 </button>
@@ -153,12 +153,12 @@ export function DemoModal({
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              <p className="text-sm text-[#1C2430]/75 leading-relaxed">
+              <p className="text-sm text-[#161032]/75 leading-relaxed">
                 Experience our live trainer methodology and get personalised CEFR level advice.
               </p>
 
               <div>
-                <label htmlFor="demo-name" className="block text-xs font-semibold text-[#14213D] mb-1">
+                <label htmlFor="demo-name" className="block text-xs font-semibold text-[#161032] mb-1">
                   Full Name *
                 </label>
                 <input
@@ -168,13 +168,13 @@ export function DemoModal({
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] focus:border-[#14213D] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] focus:border-[#5B2EEA] focus:outline-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label htmlFor="demo-phone" className="block text-xs font-semibold text-[#14213D] mb-1">
+                  <label htmlFor="demo-phone" className="block text-xs font-semibold text-[#161032] mb-1">
                     Phone Number *
                   </label>
                   <input
@@ -184,11 +184,11 @@ export function DemoModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+91 98XXX XXXXX"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] focus:border-[#14213D] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] focus:border-[#5B2EEA] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label htmlFor="demo-email" className="block text-xs font-semibold text-[#14213D] mb-1">
+                  <label htmlFor="demo-email" className="block text-xs font-semibold text-[#161032] mb-1">
                     Email Address *
                   </label>
                   <input
@@ -198,21 +198,21 @@ export function DemoModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] focus:border-[#14213D] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] focus:border-[#5B2EEA] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label htmlFor="demo-lang" className="block text-xs font-semibold text-[#14213D] mb-1">
+                  <label htmlFor="demo-lang" className="block text-xs font-semibold text-[#161032] mb-1">
                     Language
                   </label>
                   <select
                     id="demo-lang"
                     value={language}
                     onChange={(e) => setLanguage(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] bg-white focus:border-[#14213D] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] bg-white focus:border-[#5B2EEA] focus:outline-none"
                   >
                     <option value="German">German</option>
                     <option value="French">French</option>
@@ -222,14 +222,14 @@ export function DemoModal({
                 </div>
 
                 <div>
-                  <label htmlFor="demo-slot" className="block text-xs font-semibold text-[#14213D] mb-1">
+                  <label htmlFor="demo-slot" className="block text-xs font-semibold text-[#161032] mb-1">
                     Preferred Slot
                   </label>
                   <select
                     id="demo-slot"
                     value={schedule}
                     onChange={(e) => setSchedule(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] bg-white focus:border-[#14213D] focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] bg-white focus:border-[#5B2EEA] focus:outline-none"
                   >
                     <option value="Morning">Morning</option>
                     <option value="Afternoon">Afternoon</option>
@@ -240,14 +240,14 @@ export function DemoModal({
               </div>
 
               <div>
-                <label htmlFor="demo-mode" className="block text-xs font-semibold text-[#14213D] mb-1">
+                <label htmlFor="demo-mode" className="block text-xs font-semibold text-[#161032] mb-1">
                   Training Mode
                 </label>
                 <select
                   id="demo-mode"
                   value={mode}
                   onChange={(e) => setMode(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] bg-white focus:border-[#14213D] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] bg-white focus:border-[#5B2EEA] focus:outline-none"
                 >
                   <option value="Focused 1-to-1 Training">Focused 1-to-1 Training</option>
                   <option value="Live Virtual Training">Live Virtual Training</option>
@@ -266,9 +266,9 @@ export function DemoModal({
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-lg transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-extrabold text-[#161032] bg-[#C5F42D] hover:bg-[#B4E619] rounded-lg transition-colors cursor-pointer"
               >
-                <span>Schedule My Demo</span>
+                <span>Book My Free Demo</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>
             </form>

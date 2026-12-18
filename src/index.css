@@ -4,21 +4,22 @@
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 
-  --color-navy: #14213D;
-  --color-deep-blue: #1B2D4F;
-  --color-teal: #2A9D8F;
-  --color-cta: #DC2626;
-  --color-cta-hover: #B91C1C;
-  --color-blush: #FFF5F6;
-  --color-ink: #1C2430;
-  --color-muted: #E5E5E5;
+  --color-indigo-deep: #161032;
+  --color-indigo-surface: #23194D;
+  --color-electric-violet: #5B2EEA;
+  --color-electric-violet-hover: #4A21CC;
+  --color-lime-volt: #C5F42D;
+  --color-lime-volt-hover: #B4E619;
+  --color-lavender-canvas: #F4F3FA;
+  --color-ink: #161032;
+  --color-muted: #E3E0F3;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: var(--color-blush);
+    background-color: var(--color-lavender-canvas);
     scroll-behavior: smooth;
   }
 
@@ -28,35 +29,35 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #DC2626;
+    outline-color: #5B2EEA;
   }
 }
 
-/* Cinematic Ken Burns camera motion for Hero Video fallback/scenes */
+/* Cinematic Ken Burns camera motion for Hero Video scenes (GPU compositor-only) */
 @keyframes kenBurnsZoomIn {
   0% {
     transform: scale(1.0) translate3d(0%, 0%, 0);
   }
   100% {
-    transform: scale(1.09) translate3d(-1.5%, -0.8%, 0);
+    transform: scale(1.07) translate3d(-1.2%, -0.6%, 0);
   }
 }
 
 @keyframes kenBurnsPanRight {
   0% {
-    transform: scale(1.07) translate3d(-1.8%, 0.4%, 0);
+    transform: scale(1.05) translate3d(-1.4%, 0.4%, 0);
   }
   100% {
-    transform: scale(1.01) translate3d(1.2%, -0.4%, 0);
+    transform: scale(1.01) translate3d(1%, -0.4%, 0);
   }
 }
 
 @keyframes kenBurnsSlowDrift {
   0% {
-    transform: scale(1.03) translate3d(1%, -0.6%, 0);
+    transform: scale(1.02) translate3d(0.8%, -0.5%, 0);
   }
   100% {
-    transform: scale(1.1) translate3d(-1%, 0.6%, 0);
+    transform: scale(1.08) translate3d(-0.8%, 0.5%, 0);
   }
 }
 
@@ -79,16 +80,15 @@
   animation-play-state: paused !important;
 }
 
-/* Scroll reveal compositor-only utility */
+/* Keep sections immediately readable with zero opacity gating for crawlers & mobile LCP */
 .reveal-section {
-  opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1), transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: none;
 }
 
 .reveal-section.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
 }
 
 /* Subtle horizontal scrollbar hiding for CEFR level strip */
@@ -106,10 +106,5 @@
   .hero-motion-drift {
     animation: none !important;
     transform: none !important;
-  }
-  .reveal-section {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
   }
 }

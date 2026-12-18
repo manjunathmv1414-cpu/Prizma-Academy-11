@@ -30,8 +30,8 @@ export function Navigation({
         }}
         className={`${linkBase} ${
           currentPage === 'home' && !activeMegaMenu
-            ? 'text-[#14213D] font-semibold'
-            : 'text-[#1C2430]/80 hover:text-[#14213D]'
+            ? 'text-[#5B2EEA] font-semibold'
+            : 'text-[#161032]/80 hover:text-[#5B2EEA]'
         }`}
       >
         Home
@@ -44,8 +44,8 @@ export function Navigation({
         aria-expanded={activeMegaMenu === 'courses'}
         className={`${linkBase} ${
           activeMegaMenu === 'courses' || currentPage === 'courses'
-            ? 'text-[#DC2626] font-semibold'
-            : 'text-[#1C2430]/80 hover:text-[#14213D]'
+            ? 'text-[#5B2EEA] font-semibold'
+            : 'text-[#161032]/80 hover:text-[#5B2EEA]'
         }`}
       >
         <span>Courses</span>
@@ -64,8 +64,8 @@ export function Navigation({
         aria-expanded={activeMegaMenu === 'modes'}
         className={`${linkBase} ${
           activeMegaMenu === 'modes'
-            ? 'text-[#DC2626] font-semibold'
-            : 'text-[#1C2430]/80 hover:text-[#14213D]'
+            ? 'text-[#5B2EEA] font-semibold'
+            : 'text-[#161032]/80 hover:text-[#5B2EEA]'
         }`}
       >
         <span>Learning Modes</span>
@@ -84,8 +84,8 @@ export function Navigation({
         aria-expanded={activeMegaMenu === 'levels'}
         className={`${linkBase} ${
           activeMegaMenu === 'levels'
-            ? 'text-[#DC2626] font-semibold'
-            : 'text-[#1C2430]/80 hover:text-[#14213D]'
+            ? 'text-[#5B2EEA] font-semibold'
+            : 'text-[#161032]/80 hover:text-[#5B2EEA]'
         }`}
       >
         <span>Learning Levels</span>
@@ -105,8 +105,8 @@ export function Navigation({
         }}
         className={`${linkBase} ${
           currentPage === 'about'
-            ? 'text-[#14213D] font-semibold'
-            : 'text-[#1C2430]/80 hover:text-[#14213D]'
+            ? 'text-[#5B2EEA] font-semibold'
+            : 'text-[#161032]/80 hover:text-[#5B2EEA]'
         }`}
       >
         About Us
@@ -118,7 +118,7 @@ export function Navigation({
           onOpenMegaMenu(null);
           onNavigate('home', 'blog');
         }}
-        className={`${linkBase} text-[#1C2430]/80 hover:text-[#14213D]`}
+        className={`${linkBase} text-[#161032]/80 hover:text-[#5B2EEA]`}
       >
         Blog
       </button>
@@ -131,8 +131,8 @@ export function Navigation({
         }}
         className={`${linkBase} ${
           currentPage === 'contact'
-            ? 'text-[#14213D] font-semibold'
-            : 'text-[#1C2430]/80 hover:text-[#14213D]'
+            ? 'text-[#5B2EEA] font-semibold'
+            : 'text-[#161032]/80 hover:text-[#5B2EEA]'
         }`}
       >
         Contact Us

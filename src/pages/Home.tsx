@@ -7,10 +7,15 @@ import { EnquiryForm } from '../components/EnquiryForm';
 import { FAQSection } from '../components/FAQSection';
 import { FeaturesSection } from '../components/FeaturesSection';
 import { GermanHighlight } from '../components/GermanHighlight';
+import { GoogleReviewsSection } from '../components/GoogleReviewsSection';
 import { HeroVideo } from '../components/HeroVideo';
+import { ImportantDistinctionSlides } from '../components/ImportantDistinctionSlides';
 import { LanguageLevels } from '../components/LanguageLevels';
+import { PreEnrolmentGuideSection } from '../components/PreEnrolmentGuideSection';
 import { ProcessSection } from '../components/ProcessSection';
 import { StatisticsSection } from '../components/StatisticsSection';
+import { SuccessVideosSection } from '../components/SuccessVideosSection';
+import { TrainerAuthoritySection } from '../components/TrainerAuthoritySection';
 import { TrainingModes } from '../components/TrainingModes';
 import type { CEFRCode, LanguageId } from '../data/prizmaData';
 
@@ -19,6 +24,7 @@ interface HomeProps {
   onExploreCourses: () => void;
   onSelectCourse: (languageId: LanguageId, level?: CEFRCode) => void;
   onBookDemo: (language?: string, mode?: string) => void;
+  onOpenCounselling: () => void;
   onNavigateAbout: () => void;
 }
 
@@ -27,21 +33,32 @@ export function Home({
   onExploreCourses,
   onSelectCourse,
   onBookDemo,
+  onOpenCounselling,
   onNavigateAbout,
 }: HomeProps) {
   return (
     <>
-      {/* 1. Full-Width Working-Professional Hero Video Centrepiece */}
+      {/* 1. Working-Professional Hero Video Centrepiece + Lead CTAs + Verified Google Reviews */}
       <HeroVideo
         onExploreCourses={onExploreCourses}
         onBookDemo={() => onBookDemo('German')}
+        onOpenCounselling={onOpenCounselling}
       />
 
-      {/* 2. Immediate Interactive Course Finder (Direct Journey from Hero to Enquiry) */}
+      {/* 2. Important Distinction Slides (Big & Bold Official Data Clarity Right After Hero) */}
+      <ImportantDistinctionSlides />
+
+      {/* 3. Learner Success YouTube Shorts Showcase */}
+      <SuccessVideosSection onBookDemo={(lang) => onBookDemo(lang)} />
+
+      {/* 4. Immediate Interactive Course Finder & Free Course Counselling */}
       <CourseFinder preselectedLanguage={preselectedLanguage} />
 
       {/* 3. Course Discovery Cards (German, French, Spanish, Italian) */}
-      <CourseCategories onSelectCourse={(lang) => onSelectCourse(lang)} />
+      <CourseCategories
+        onSelectCourse={(lang) => onSelectCourse(lang)}
+        onBookDemo={(langName) => onBookDemo(langName)}
+      />
 
       {/* 4. About Prizma Academy (Trust, Mission & Vision Split) */}
       <AboutSection
@@ -52,33 +69,47 @@ export function Home({
       {/* 5. Verified Track Record Statistics Band */}
       <StatisticsSection />
 
-      {/* 6. Training Delivery Modes */}
-      <TrainingModes onSelectMode={(modeTitle) => onBookDemo('German', modeTitle)} />
+      {/* 6. Verified Google Reviews & Learner Stories (Language Filtered) */}
+      <GoogleReviewsSection />
 
-      {/* 7. CEFR Language Levels (A1–C2) */}
+      {/* 7. Training Delivery Modes */}
+      <TrainingModes
+        onSelectMode={(modeTitle) => onBookDemo('German', modeTitle)}
+      />
+
+      {/* 8. Complete Pre-Enrolment Clarity & Format Comparison */}
+      <PreEnrolmentGuideSection
+        onBookDemo={onBookDemo}
+        onSelectCourse={onSelectCourse}
+      />
+
+      {/* 9. Trainer Credentials, Local Bengaluru SEO & Official Exam Board Backlinks */}
+      <TrainerAuthoritySection onBookDemo={(lang) => onBookDemo(lang)} />
+
+      {/* 10. CEFR Language Levels (A1–C2) */}
       <LanguageLevels
         onExploreLevel={(level, lang) => onSelectCourse(lang, level)}
       />
 
-      {/* 8. How It Works (6-Step Numbered Process) */}
+      {/* 11. How It Works (6-Step Numbered Process) */}
       <ProcessSection />
 
-      {/* 9. Flagship German Course Highlight */}
+      {/* 12. Flagship German Course Highlight */}
       <GermanHighlight onExploreGerman={(level) => onSelectCourse('german', level)} />
 
-      {/* 10. Ten Official Prizma Academy Features */}
+      {/* 13. Ten Official Prizma Academy Features */}
       <FeaturesSection />
 
-      {/* 11. Editorial Benefits Grid */}
+      {/* 14. Editorial Benefits Grid */}
       <BenefitsSection />
 
-      {/* 12. Editorial Blog Insights */}
+      {/* 15. Editorial Blog Insights */}
       <BlogSection onBookDemo={() => onBookDemo('German')} />
 
-      {/* 13. Accessible FAQ Accordion */}
+      {/* 16. Accessible FAQ Accordion */}
       <FAQSection />
 
-      {/* 14. Full Contact Lead-Generation Section */}
+      {/* 17. Full Contact & Local Bengaluru Lead-Generation Section */}
       <EnquiryForm />
     </>
   );

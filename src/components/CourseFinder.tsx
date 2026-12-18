@@ -145,58 +145,58 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
     <section
       id="course-finder"
       aria-labelledby="course-finder-heading"
-      className="relative bg-[#FFF5F6] py-14 sm:py-18 lg:py-20 border-b border-[#F3DADF]"
+      className="relative bg-[#F4F3FA] py-14 sm:py-18 lg:py-20 border-b border-[#E3E0F3]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-10">
-          <p className="text-xs font-semibold text-[#DC2626] tracking-wide mb-2">
+          <p className="text-xs font-bold text-[#5B2EEA] tracking-wide mb-2">
             Interactive Course Finder
           </p>
           <h2
             id="course-finder-heading"
-            className="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#14213D] tracking-tight leading-tight"
+            className="font-display text-2xl sm:text-3xl lg:text-[34px] font-extrabold text-[#161032] tracking-tight leading-tight"
           >
-            Find the Right Language Course for Your Goals.
+            Tell Us Where You’re Going. We’ll Chart the Fluency Route.
           </h2>
-          <p className="mt-3 text-base text-[#1C2430]/75 leading-relaxed">
-            Tell us what you want to learn. Our team will help you explore a suitable course and
-            learning format.
+          <p className="mt-3 text-base text-[#161032]/75 leading-relaxed">
+            Pick your language, target level, and calendar window—get an instant personalised track
+            recommendation and live demo invite.
           </p>
         </div>
 
         {/* Architectural Two-Column Interactive Estimator Layout */}
-        <div className="bg-white rounded-2xl border border-[#E5E5E5] shadow-[0_14px_38px_-16px_rgba(20,33,61,0.1)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="bg-white rounded-2xl border border-[#E3E0F3] shadow-[0_14px_38px_-16px_rgba(22,16,50,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left 8 Columns: Interactive Selection Controls & Contact Inputs */}
           <div className="lg:col-span-8 p-6 sm:p-8 lg:p-10">
             {submittedRecord ? (
               <div className="py-6 sm:py-10">
-                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#2A9D8F]/12 text-[#2A9D8F] mb-5">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#5B2EEA]/12 text-[#5B2EEA] mb-5">
                   <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-display text-2xl font-bold text-[#14213D]">
-                  Your Course Guidance Request Is Confirmed
+                <h3 className="font-display text-2xl font-bold text-[#161032]">
+                  Your Fluency Roadmap Request Is Confirmed
                 </h3>
-                <p className="mt-3 text-sm sm:text-base text-[#1C2430]/80 leading-relaxed max-w-xl">
-                  Thank you, <span className="font-semibold text-[#14213D]">{submittedRecord.fullName}</span>.
+                <p className="mt-3 text-sm sm:text-base text-[#161032]/80 leading-relaxed max-w-xl">
+                  Thank you, <span className="font-semibold text-[#161032]">{submittedRecord.fullName}</span>.
                   Our academic counsellor will review your <span className="font-semibold">{submittedRecord.language}</span>{' '}
-                  preferences and reach out with suitable batch timings, demo availability, and structured study guidance.
+                  preferences and reach out with matching batch timings, demo availability, and study guidance.
                 </p>
 
-                <div className="mt-6 p-5 rounded-xl bg-[#FFF5F6] border border-[#E5E5E5] grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+                <div className="mt-6 p-5 rounded-xl bg-[#F4F3FA] border border-[#E3E0F3] grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
                   <div>
-                    <span className="text-[#1C2430]/55 block">Reference ID</span>
-                    <span className="font-semibold text-[#14213D] tabular-nums">{submittedRecord.id}</span>
+                    <span className="text-[#161032]/55 block">Reference ID</span>
+                    <span className="font-semibold text-[#161032] tabular-nums">{submittedRecord.id}</span>
                   </div>
                   <div>
-                    <span className="text-[#1C2430]/55 block">Language &amp; Level</span>
-                    <span className="font-semibold text-[#14213D]">
+                    <span className="text-[#161032]/55 block">Language &amp; Level</span>
+                    <span className="font-semibold text-[#161032]">
                       {submittedRecord.language} · {submittedRecord.level}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#1C2430]/55 block">Training Mode</span>
-                    <span className="font-semibold text-[#14213D]">{submittedRecord.mode}</span>
+                    <span className="text-[#161032]/55 block">Training Mode</span>
+                    <span className="font-semibold text-[#161032]">{submittedRecord.mode}</span>
                   </div>
                 </div>
 
@@ -205,7 +205,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                     href={whatsappSummaryUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#2A9D8F] hover:bg-[#238579] rounded-lg transition-colors"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-[#161032] bg-[#C5F42D] hover:bg-[#B4E619] rounded-lg transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" aria-hidden="true" />
                     <span>Connect on WhatsApp Now</span>
@@ -213,7 +213,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                   <button
                     type="button"
                     onClick={resetFinder}
-                    className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#14213D] border border-[#E5E5E5] hover:bg-[#FFF5F6] rounded-lg transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#161032] border border-[#E3E0F3] hover:bg-[#F4F3FA] rounded-lg transition-colors cursor-pointer"
                   >
                     Explore Another Language
                   </button>
@@ -223,7 +223,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
               <form onSubmit={handleSubmit} noValidate className="space-y-7">
                 {/* 1. Select Your Language */}
                 <fieldset>
-                  <legend className="text-sm font-bold text-[#14213D] mb-3">
+                  <legend className="text-sm font-bold text-[#161032] mb-3">
                     01. Select Your Language
                   </legend>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -237,8 +237,8 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                           aria-pressed={active}
                           className={`px-4 py-3 text-sm font-semibold rounded-lg border transition-colors duration-150 cursor-pointer ${
                             active
-                              ? 'bg-[#14213D] text-white border-[#14213D]'
-                              : 'bg-white text-[#1C2430] border-[#E5E5E5] hover:border-[#14213D]/40 hover:bg-[#FFF5F6]'
+                              ? 'bg-[#161032] text-white border-[#161032]'
+                              : 'bg-white text-[#161032] border-[#E3E0F3] hover:border-[#5B2EEA]/50 hover:bg-[#F4F3FA]'
                           }`}
                         >
                           {item}
@@ -250,7 +250,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
 
                 {/* 2. Select Your Current Level */}
                 <fieldset>
-                  <legend className="text-sm font-bold text-[#14213D] mb-3">
+                  <legend className="text-sm font-bold text-[#161032] mb-3">
                     02. Select Your Current Level
                   </legend>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -264,8 +264,8 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                           aria-pressed={active}
                           className={`px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer ${
                             active
-                              ? 'bg-[#DC2626] text-white border-[#DC2626] font-semibold'
-                              : 'bg-white text-[#1C2430] border-[#E5E5E5] hover:border-[#DC2626]/50 hover:bg-[#FFF5F6]'
+                              ? 'bg-[#5B2EEA] text-white border-[#5B2EEA] font-semibold'
+                              : 'bg-white text-[#161032] border-[#E3E0F3] hover:border-[#5B2EEA]/50 hover:bg-[#F4F3FA]'
                           }`}
                         >
                           {item}
@@ -277,7 +277,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
 
                 {/* 3. Learning Goal */}
                 <fieldset>
-                  <legend className="text-sm font-bold text-[#14213D] mb-3">
+                  <legend className="text-sm font-bold text-[#161032] mb-3">
                     03. What Is Your Learning Goal?
                   </legend>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -291,8 +291,8 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                           aria-pressed={active}
                           className={`px-3.5 py-2.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer ${
                             active
-                              ? 'bg-[#14213D] text-white border-[#14213D] font-semibold'
-                              : 'bg-white text-[#1C2430] border-[#E5E5E5] hover:border-[#14213D]/40 hover:bg-[#FFF5F6]'
+                              ? 'bg-[#161032] text-white border-[#161032] font-semibold'
+                              : 'bg-white text-[#161032] border-[#E3E0F3] hover:border-[#5B2EEA]/50 hover:bg-[#F4F3FA]'
                           }`}
                         >
                           {item}
@@ -305,7 +305,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                 {/* 4 & 5. Preferred Mode & Schedule */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <fieldset>
-                    <legend className="text-sm font-bold text-[#14213D] mb-3">
+                    <legend className="text-sm font-bold text-[#161032] mb-3">
                       04. Preferred Training Mode
                     </legend>
                     <div className="space-y-2">
@@ -319,8 +319,8 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                             aria-pressed={active}
                             className={`w-full text-left px-4 py-2.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer ${
                               active
-                                ? 'bg-[#14213D]/6 text-[#14213D] border-[#14213D] font-semibold'
-                                : 'bg-white text-[#1C2430] border-[#E5E5E5] hover:bg-[#FFF5F6]'
+                                ? 'bg-[#5B2EEA]/8 text-[#5B2EEA] border-[#5B2EEA] font-semibold'
+                                : 'bg-white text-[#161032] border-[#E3E0F3] hover:bg-[#F4F3FA]'
                             }`}
                           >
                             {item}
@@ -331,7 +331,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                   </fieldset>
 
                   <fieldset>
-                    <legend className="text-sm font-bold text-[#14213D] mb-3">
+                    <legend className="text-sm font-bold text-[#161032] mb-3">
                       05. Preferred Schedule
                     </legend>
                     <div className="grid grid-cols-2 gap-2.5">
@@ -345,8 +345,8 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                             aria-pressed={active}
                             className={`px-4 py-2.5 text-xs sm:text-sm font-medium rounded-lg border transition-colors duration-150 cursor-pointer ${
                               active
-                                ? 'bg-[#14213D]/6 text-[#14213D] border-[#14213D] font-semibold'
-                                : 'bg-white text-[#1C2430] border-[#E5E5E5] hover:bg-[#FFF5F6]'
+                                ? 'bg-[#5B2EEA]/8 text-[#5B2EEA] border-[#5B2EEA] font-semibold'
+                                : 'bg-white text-[#161032] border-[#E3E0F3] hover:bg-[#F4F3FA]'
                             }`}
                           >
                             {item}
@@ -358,13 +358,13 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                 </div>
 
                 {/* 6. Contact Information */}
-                <div className="pt-6 border-t border-[#E5E5E5]">
-                  <p className="text-sm font-bold text-[#14213D] mb-3.5">
+                <div className="pt-6 border-t border-[#E3E0F3]">
+                  <p className="text-sm font-bold text-[#161032] mb-3.5">
                     06. Contact Information
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     <div>
-                      <label htmlFor="cf-name" className="block text-xs font-medium text-[#1C2430]/75 mb-1.5">
+                      <label htmlFor="cf-name" className="block text-xs font-medium text-[#161032]/75 mb-1.5">
                         Full Name *
                       </label>
                       <input
@@ -374,11 +374,11 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] bg-[#FFF5F6]/50 focus:bg-white focus:border-[#14213D] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] bg-[#F4F3FA]/60 focus:bg-white focus:border-[#5B2EEA] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="cf-phone" className="block text-xs font-medium text-[#1C2430]/75 mb-1.5">
+                      <label htmlFor="cf-phone" className="block text-xs font-medium text-[#161032]/75 mb-1.5">
                         Phone Number *
                       </label>
                       <input
@@ -388,11 +388,11 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+91 98XXX XXXXX"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] bg-[#FFF5F6]/50 focus:bg-white focus:border-[#14213D] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] bg-[#F4F3FA]/60 focus:bg-white focus:border-[#5B2EEA] focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label htmlFor="cf-email" className="block text-xs font-medium text-[#1C2430]/75 mb-1.5">
+                      <label htmlFor="cf-email" className="block text-xs font-medium text-[#161032]/75 mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -402,17 +402,17 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E5E5E5] bg-[#FFF5F6]/50 focus:bg-white focus:border-[#14213D] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E0F3] bg-[#F4F3FA]/60 focus:bg-white focus:border-[#5B2EEA] focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <label className="mt-4 flex items-start gap-2.5 text-xs text-[#1C2430]/75 cursor-pointer">
+                  <label className="mt-4 flex items-start gap-2.5 text-xs text-[#161032]/75 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={consent}
                       onChange={(e) => setConsent(e.target.checked)}
-                      className="mt-0.5 rounded border-[#E5E5E5] accent-[#14213D]"
+                      className="mt-0.5 rounded border-[#E3E0F3] accent-[#5B2EEA]"
                     />
                     <span>
                       I agree to be contacted by Prizma Academy via phone, email, or WhatsApp
@@ -432,19 +432,19 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
                   <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold tracking-wide text-white bg-[#DC2626] hover:bg-[#B91C1C] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-sm font-bold tracking-wide text-white bg-[#5B2EEA] hover:bg-[#4A21CC] rounded-lg transition-colors duration-150 whitespace-nowrap cursor-pointer"
                     >
-                      <span>GET COURSE GUIDANCE</span>
+                      <span>BOOK FREE DEMO &amp; COUNSELLING</span>
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </button>
                     <a
                       href={whatsappSummaryUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#14213D] border border-[#E5E5E5] hover:bg-[#FFF5F6] rounded-lg transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-[#161032] border border-[#E3E0F3] hover:bg-[#F4F3FA] rounded-lg transition-colors whitespace-nowrap"
                     >
-                      <MessageCircle className="w-4 h-4 text-[#2A9D8F]" aria-hidden="true" />
-                      <span>Ask on WhatsApp</span>
+                      <MessageCircle className="w-4 h-4 text-[#5B2EEA]" aria-hidden="true" />
+                      <span>WhatsApp This Plan</span>
                     </a>
                   </div>
                 </div>
@@ -452,10 +452,10 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
             )}
           </div>
 
-          {/* Right 4 Columns: Live Programme Summary Panel (Navy Structural Contrast) */}
-          <aside className="lg:col-span-4 bg-[#14213D] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+          {/* Right 4 Columns: Live Programme Summary Panel (Midnight Indigo Contrast) */}
+          <aside className="lg:col-span-4 bg-[#161032] text-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
             <div>
-              <p className="text-xs font-semibold text-[#FDA4AF] tracking-wide">
+              <p className="text-xs font-semibold text-[#C5F42D] tracking-wide">
                 Your Personalised Brief
               </p>
               <h3 className="font-display text-xl sm:text-2xl font-bold mt-2">
@@ -468,7 +468,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
               <dl className="mt-7 space-y-4 border-t border-white/15 pt-6 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-white/65">Recommended Track</dt>
-                  <dd className="font-semibold text-right text-[#FDA4AF]">
+                  <dd className="font-semibold text-right text-[#C5F42D]">
                     {recommendedTrack.cefr}
                   </dd>
                 </div>
@@ -500,7 +500,7 @@ export function CourseFinder({ preselectedLanguage }: CourseFinderProps) {
             </div>
 
             <div className="mt-8 pt-5 border-t border-white/15 flex items-start gap-2.5 text-xs text-white/70">
-              <ShieldCheck className="w-4 h-4 text-[#2A9D8F] shrink-0 mt-0.5" aria-hidden="true" />
+              <ShieldCheck className="w-4 h-4 text-[#C5F42D] shrink-0 mt-0.5" aria-hidden="true" />
               <span>
                 No automated estimates or hidden charges. Speak directly with our Bangalore
                 academic advisors for accurate course details.

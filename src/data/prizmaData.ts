@@ -10,6 +10,9 @@ export interface CourseItem {
   id: LanguageId;
   name: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
+  tagline: string;
   shortDescription: string;
   fullDescription: string;
   levelsCount: number;
@@ -20,6 +23,11 @@ export interface CourseItem {
   officialUrl: string;
   examPrep: string[];
   highlights: string[];
+  durationPerLevel: string;
+  batchFormats: string;
+  scheduleOptions: string;
+  studyKitSummary: string;
+  targetAudience: string[];
 }
 
 export interface TrainingModeItem {
@@ -31,6 +39,9 @@ export interface TrainingModeItem {
   image: string;
   imageAlt: string;
   bestFor: string;
+  batchSize: string;
+  paceAndFlexibility: string;
+  revisionAccess: string;
   highlights: string[];
 }
 
@@ -38,6 +49,7 @@ export interface CEFRLevelItem {
   code: CEFRCode;
   title: string;
   stage: string;
+  typicalTimeline: string;
   description: string;
   goals: string[];
   availableLanguages: LanguageId[];
@@ -77,6 +89,7 @@ export interface BlogArticle {
   id: string;
   title: string;
   category: string;
+  readTime: string;
   excerpt: string;
   summaryPoints: string[];
   image: string;
@@ -88,6 +101,31 @@ export interface FAQItem {
   id: string;
   question: string;
   answer: string;
+}
+
+export interface GoogleReviewItem {
+  id: string;
+  reviewerName: string;
+  courseContext: string;
+  languageTag: 'german' | 'french' | 'general';
+  rating: number;
+  timeContext: string;
+  quote: string;
+  outcome: string;
+}
+
+export interface OfficialExamBody {
+  name: string;
+  language: string;
+  credentials: string;
+  description: string;
+  url: string;
+}
+
+export interface TrainerStandardItem {
+  number: string;
+  title: string;
+  detail: string;
 }
 
 export interface SavedEnquiry {
@@ -112,11 +150,20 @@ export const BRAND_CONTACT = {
   whatsappNumber: '919538608484',
   email: 'info@prizmaacademy.com',
   emailHref: 'mailto:info@prizmaacademy.com',
-  locationShort: 'Bangalore, India',
-  locationFull: 'Kalyan Nagar, Bangalore, India',
+  locationShort: 'Dr. Shivaram Karanth Nagar, RK Hegde Nagar, Bengaluru 560077',
+  locationFull:
+    'No.59, 2nd floor, 4th cross, 80ft road MCECHS Layout Dr.Shivaram Karanth Nagar, Rachenahalli, RK Hegde Nagar, Bengaluru, Karnataka 560077',
+  serviceAreas: [
+    'Dr. Shivaram Karanth Nagar & RK Hegde Nagar',
+    'Rachenahalli, MCECHS Layout & Hebbal',
+    'Pan-India Live Online',
+    'Germany, Canada, UAE, UK & Singapore',
+  ],
   websiteUrl: 'https://prizmaacademy.com/',
   blogUrl: 'https://prizmaacademy.com/blog/',
   payNowUrl: 'https://prizmaacademy.com/',
+  googleReviewsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Prizma+Academy+Dr+Shivaram+Karanth+Nagar+RK+Hegde+Nagar+Bengaluru+560077',
   social: [
     {
       name: 'Facebook',
@@ -140,7 +187,7 @@ export const TRUST_STATS = [
     suffix: 'K+',
     decimals: 0,
     label: 'Enrolled Students',
-    detail: 'Learners trained across India and abroad',
+    detail: 'Learners coached live across India, Europe & global hubs',
   },
   {
     id: 'rating',
@@ -148,7 +195,7 @@ export const TRUST_STATS = [
     suffix: '',
     decimals: 1,
     label: 'Google Rating',
-    detail: 'Verified learner satisfaction score',
+    detail: 'Top-rated live foreign language coaching since 2012',
   },
   {
     id: 'experience',
@@ -156,15 +203,84 @@ export const TRUST_STATS = [
     suffix: '',
     decimals: 0,
     label: 'Years of Experience',
-    detail: 'Dedicated foreign language education',
+    detail: 'Consistent CEFR-aligned pedagogy built since 2012',
   },
   {
     id: 'reviews',
     value: 1600,
     suffix: '+',
     decimals: 0,
-    label: 'Reviews',
-    detail: 'Student and professional feedback',
+    label: 'Google & Portal Reviews',
+    detail: 'Verified feedback from working professionals & parents',
+  },
+];
+
+export const GOOGLE_REVIEWS: GoogleReviewItem[] = [
+  {
+    id: 'rev-arjun',
+    reviewerName: 'Arjun BS',
+    courseContext: 'German Language Training',
+    languageTag: 'german',
+    rating: 5,
+    timeContext: 'Verified Google Review',
+    quote:
+      'Enrolled my daughter for German under Ms. Roshni—the structured study materials, worksheets, and clear trainer guidance made every concept click naturally.',
+    outcome: 'Strong A1–A2 foundation & structured study materials',
+  },
+  {
+    id: 'rev-nipun',
+    reviewerName: 'Nipun Vij',
+    courseContext: 'German Language Course',
+    languageTag: 'german',
+    rating: 5,
+    timeContext: 'Verified Learner Review',
+    quote:
+      'Smooth, professional progression through the German programme. Live trainer feedback kept every session interactive and focused on real conversation rather than rote theory.',
+    outcome: 'Confident spoken German & consistent level progression',
+  },
+  {
+    id: 'rev-anil',
+    reviewerName: 'Anil K.',
+    courseContext: 'German B1 Level',
+    languageTag: 'german',
+    rating: 5,
+    timeContext: 'Verified Learner Review',
+    quote:
+      'Completed my German B1 level with Prizma Academy. The visual teaching approach, regular listening drills, and supportive batch pacing prepared me for real-world fluency.',
+    outcome: 'Completed German B1 with speaking & listening mastery',
+  },
+  {
+    id: 'rev-shree',
+    reviewerName: 'Shree Bindhu',
+    courseContext: 'Foreign Language Training',
+    languageTag: 'general',
+    rating: 5,
+    timeContext: 'Verified Learner Review',
+    quote:
+      'Supportive, patient faculty and responsive coordinators who make sure you never fall behind—even when balancing intense office or college schedules.',
+    outcome: 'Flexible schedule support & encouraging live mentorship',
+  },
+  {
+    id: 'rev-kevin',
+    reviewerName: 'Kevin M.',
+    courseContext: 'French Language Fluency',
+    languageTag: 'french',
+    rating: 5,
+    timeContext: 'Verified Learner Review',
+    quote:
+      'An engaging, welcoming learning atmosphere designed around practical French fluency, crisp pronunciation coaching, and everyday communication.',
+    outcome: 'Natural French pronunciation & conversational poise',
+  },
+  {
+    id: 'rev-rohan',
+    reviewerName: 'Rohan S.',
+    courseContext: 'German A1 to A2 Track',
+    languageTag: 'german',
+    rating: 5,
+    timeContext: 'Verified Learner Review',
+    quote:
+      'Progressed seamlessly from German A1 right into A2. Every session mixes grammar clarity with live speaking practice so you actually use the language from day one.',
+    outcome: 'Seamless transition from beginner A1 to A2',
   },
 ];
 
@@ -172,33 +288,51 @@ export const COURSES: CourseItem[] = [
   {
     id: 'german',
     name: 'German',
-    title: 'German Language Course',
+    title: 'Online German Language Course',
+    seoTitle: 'Online German Language Course (A1–C2) | Goethe & TestDaF Prep | Prizma Academy',
+    seoDescription:
+      'Join live online German classes (CEFR A1 to C2) with expert trainers at Prizma Academy, Bangalore. 1-to-1 & small-batch options, Goethe/TestDaF prep, and free demo classes.',
+    tagline: 'Germany Universities · Engineering & IT Careers · Goethe / TestDaF Prep',
     shortDescription:
-      'Learn German through structured online sessions, guided practice, and expert trainer support.',
+      'Build spoken confidence, sharp grammar accuracy, and Goethe or TestDaF exam readiness in live 1-to-1 or small-group German sessions.',
     fullDescription:
-      'Build real-world German proficiency from your first greeting to advanced fluency. Designed for university applicants, engineers, healthcare and IT professionals, and learners planning relocation or work across Germany, Austria, and Switzerland.',
+      'Build real-world German proficiency from your very first greeting to C2 mastery. Tailored for engineering and IT professionals, healthcare specialists, and university applicants targeting Germany, Austria, and Switzerland.',
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore German',
     image: MEDIA_ASSETS.courseGermanStudy,
-    imageAlt: 'Modern study desk with laptop and German language notebook overlooking European architecture',
+    imageAlt:
+      'Modern study desk with laptop and German language notebook overlooking European architecture',
     officialUrl: 'https://prizmaacademy.com/german-language-course-online/',
     examPrep: ['Goethe-Zertifikat', 'TestDaF', 'TELC'],
+    durationPerLevel: '6–10 weeks per CEFR stage (paced to batch or 1-to-1 track)',
+    batchFormats: 'Focused 1-to-1 · Small Live Virtual Cohorts · Corporate Teams',
+    scheduleOptions: 'Morning, Evening & Weekend slots (IST & Global time zones)',
+    studyKitSummary: 'Digital e-books, audio drills, worksheets, mock exams & class recordings',
+    targetAudience: [
+      'Engineers, IT & healthcare professionals relocating to DACH countries',
+      'Students targeting German public universities & Ausbildung',
+      'Candidates preparing for Goethe A1–C1, TestDaF, or TELC exams',
+    ],
     highlights: [
-      'Complete A1 to C2 CEFR pathway',
-      'Live interactive speaking and listening drills',
-      'Recorded sessions available for structured revision',
-      'Guidance aligned with Goethe, TestDaF, and TELC exam formats',
+      'Complete A1 to C2 CEFR pathway with structured weekly speaking & grammar milestones',
+      'Live interactive speaking and listening drills with immediate trainer correction',
+      'Recorded class sessions unlocked for effortless revision anytime',
+      'Targeted preparation aligned with Goethe-Zertifikat, TestDaF, and TELC exam formats',
     ],
   },
   {
     id: 'french',
     name: 'French',
-    title: 'French Language Course',
+    title: 'Online French Language Course',
+    seoTitle: 'Online French Language Course (A1–C2) | DELF, DALF & TEF Prep | Prizma Academy',
+    seoDescription:
+      'Learn French online live from A1 to C2 with Prizma Academy. Pronunciation coaching, DELF/DALF/TEF exam readiness, morning/evening/weekend batches & free demo.',
+    tagline: 'Multinational Teams · Canadian PR (TEF) · DELF / DALF Prep',
     shortDescription:
-      'Develop your French communication skills through interactive online learning.',
+      'Move smoothly from Bonjour to workplace fluency with live pronunciation coaching, guided dialogue, and DELF/DALF or TEF readiness.',
     fullDescription:
-      'Gain clear pronunciation, structured grammar, and confident conversation skills in French. Ideal for career progression in multinational organizations, Canadian immigration goals, higher education, and global travel.',
+      'Gain crisp pronunciation, intuitive grammar, and natural conversational rhythm in French. Ideal for global corporate careers, Canadian immigration pathways, international hospitality, and higher studies.',
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore French',
@@ -206,21 +340,34 @@ export const COURSES: CourseItem[] = [
     imageAlt: 'Working professional studying French on a laptop beside sunlit Parisian-style windows',
     officialUrl: 'https://prizmaacademy.com/french-language-course-online/',
     examPrep: ['DELF', 'DALF', 'TEF / TCF'],
+    durationPerLevel: '6–10 weeks per CEFR stage (regular & fast-track options)',
+    batchFormats: 'Focused 1-to-1 · Small Live Virtual Cohorts · Corporate Teams',
+    scheduleOptions: 'Weekday Morning, Evening & Weekend slots available',
+    studyKitSummary: 'Curated e-books, phonetic audio lessons, role-play scripts & recordings',
+    targetAudience: [
+      'Professionals aiming for bilingual roles in MNCs & diplomacy',
+      'Canadian PR applicants preparing for TEF / TCF French benchmarks',
+      'University & hospitality learners targeting DELF / DALF levels',
+    ],
     highlights: [
-      'Structured CEFR A1 through C2 progression',
-      'Pronunciation coaching and conversational role-play',
-      'Comprehensive e-books, audio practice, and assessments',
-      'Flexible schedules for students and working professionals',
+      'Structured CEFR A1 through C2 progression for career, PR, and study goals',
+      'Dedicated phonetics coaching and real-time conversational role-play',
+      'Curated e-books, listening drills, and weekly milestone assessments',
+      'Morning, evening, and weekend slots engineered around working calendars',
     ],
   },
   {
     id: 'spanish',
     name: 'Spanish',
-    title: 'Spanish Language Course',
+    title: 'Online Spanish Language Course',
+    seoTitle: 'Online Spanish Language Course (A1–C2) | DELE & SIELE Prep | Prizma Academy',
+    seoDescription:
+      'Join live online Spanish classes (CEFR A1–C2) for career growth, travel, and DELE/SIELE exams. Interactive 1-to-1 & small-batch coaching at Prizma Academy.',
+    tagline: '20+ Global Markets · Workplace Dialogue · DELE / SIELE Prep',
     shortDescription:
-      'Build your Spanish language skills and improve your ability to communicate in everyday situations.',
+      'Build practical spoken Spanish across Spain and Latin American contexts through live trainer-led cohorts and workplace role-plays.',
     fullDescription:
-      'Master one of the world’s most widely spoken languages with practical dialogue, solid grammar foundations, and cultural insights across Spain and Latin America.',
+      'Master Spanish across Spain and Latin America through lively guided conversations, strong grammatical foundations, and workplace communication drills.',
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore Spanish',
@@ -228,33 +375,56 @@ export const COURSES: CourseItem[] = [
     imageAlt: 'Two young professionals practicing a live online Spanish conversation at a sunlit desk',
     officialUrl: 'https://prizmaacademy.com/spanish-language-course-online/',
     examPrep: ['DELE', 'SIELE'],
+    durationPerLevel: '6–10 weeks per CEFR stage (flexible 1-to-1 or cohort pace)',
+    batchFormats: 'Focused 1-to-1 · Small Live Virtual Cohorts · Corporate Teams',
+    scheduleOptions: 'Morning, Evening & Weekend slots available',
+    studyKitSummary: 'Digital workbooks, audio dialogues, grammar drills & recorded classes',
+    targetAudience: [
+      'IT, consulting & BPO professionals serving US & LATAM clients',
+      'Students & travellers seeking confident conversational fluency',
+      'Learners targeting Instituto Cervantes DELE or SIELE scores',
+    ],
     highlights: [
-      'Balanced training in speaking, listening, reading, and writing',
-      'Interactive live sessions with experienced trainers',
-      'Practical workplace and travel communication scenarios',
-      'Structured progress tracking and completion certificate',
+      'Balanced mastery across speaking, listening, reading, and writing',
+      'Live trainer-led cohorts that get you speaking Spanish from Week 1',
+      'Real-world business, relocation, and travel communication scenarios',
+      'Continuous progress tracking and course completion certification',
     ],
   },
   {
     id: 'italian',
     name: 'Italian',
-    title: 'Italian Language Course',
+    title: 'Online Italian Language Course',
+    seoTitle: 'Online Italian Language Course (A1–C2) | CILS & CELI Prep | Prizma Academy',
+    seoDescription:
+      'Learn Italian online live with expert trainers from A1 to C2. Ideal for study in Italy, design & fashion careers, and CILS/CELI exam prep at Prizma Academy.',
+    tagline: 'Design, Luxury & Architecture · Study in Italy · CILS / CELI Prep',
     shortDescription:
-      'Discover Italian through structured vocabulary, grammar, and practical communication training.',
+      'Develop expressive spoken Italian, grammar fluency, and CILS exam readiness tailored for Italian universities, design studios, and cultural passion.',
     fullDescription:
-      'Immerse yourself in Italian language and culture through engaging live lessons tailored for design, fashion, hospitality, university study in Italy, and personal enrichment.',
+      'Immerse yourself in Italian language and culture through expressive live lessons ideal for architecture, fashion, luxury hospitality, Italian university applications, and personal passion.',
     levelsCount: 6,
     availableLevels: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'],
     ctaLabel: 'Explore Italian',
     image: MEDIA_ASSETS.courseItalianStudy,
-    imageAlt: 'Learner attending an online Italian lesson with notebook and laptop in natural courtyard daylight',
+    imageAlt:
+      'Learner attending an online Italian lesson with notebook and laptop in natural courtyard daylight',
     officialUrl: 'https://prizmaacademy.com/italian-language-course-online/',
     examPrep: ['CILS', 'CELI'],
+    durationPerLevel: '6–10 weeks per CEFR stage (custom 1-to-1 or live batch pace)',
+    batchFormats: 'Focused 1-to-1 · Small Live Virtual Cohorts · Corporate Teams',
+    scheduleOptions: 'Custom 1-to-1 & flexible weekend / evening slots',
+    studyKitSummary: 'Structured e-books, listening audio, worksheets & revision videos',
+    targetAudience: [
+      'Architecture, fashion & industrial design students bound for Italy',
+      'Hospitality & luxury retail professionals seeking conversational poise',
+      'Candidates preparing for CILS (Siena) or CELI (Perugia) exams',
+    ],
     highlights: [
-      'Guided grammar, pronunciation, and natural conversational flow',
-      'Cultural context woven into everyday language practice',
-      'Focused 1-to-1 or live virtual classroom options',
-      'Dedicated revision resources and regular progress checks',
+      'Expressive pronunciation, practical grammar, and natural conversation',
+      'Cultural context woven seamlessly into everyday dialogue',
+      'Private 1-to-1 coaching or interactive live virtual classrooms',
+      'Revision recordings and structured practice worksheets included',
     ],
   },
 ];
@@ -265,15 +435,19 @@ export const TRAINING_MODES: TrainingModeItem[] = [
     number: '01',
     title: 'Focused 1-to-1 Training',
     description:
-      'Achieve focused learning with a dedicated trainer, personalised guidance, and custom dates.',
-    ctaLabel: 'Explore 1-to-1 Training',
+      'Your own dedicated language mentor, your pace, and custom-picked class dates built around high-stakes deadlines.',
+    ctaLabel: 'Book 1-to-1 Demo',
     image: MEDIA_ASSETS.heroGermanClass,
-    imageAlt: 'Working professional attending a private 1-to-1 online language session through a laptop',
+    imageAlt:
+      'Working professional attending a private 1-to-1 online language session through a laptop',
     bestFor: 'Working professionals & fast-track learners',
+    batchSize: '1 Learner : 1 Specialist Trainer',
+    paceAndFlexibility: 'Custom calendar, reschedulable slots & accelerated pacing',
+    revisionAccess: 'Full recordings + tailored worksheets',
     highlights: [
-      '100% individual attention from a dedicated trainer',
-      'Custom pacing aligned with your work calendar or exam date',
-      'Tailored speaking feedback and targeted grammar practice',
+      '100% undivided trainer attention in every live session',
+      'Custom syllabus velocity synced to job interviews or visa timelines',
+      'Immediate pronunciation correction and tailored speaking drills',
     ],
   },
   {
@@ -281,15 +455,18 @@ export const TRAINING_MODES: TrainingModeItem[] = [
     number: '02',
     title: 'Live Virtual Training',
     description:
-      'Join instructor-led online sessions and participate in interactive learning from anywhere.',
-    ctaLabel: 'Explore Live Classes',
+      'Step into an energetic, small-group virtual classroom with real-time conversation partners and expert instruction from anywhere.',
+    ctaLabel: 'Join Live Cohort Demo',
     image: MEDIA_ASSETS.heroVirtualConversation,
     imageAlt: 'Learner participating in an interactive live virtual language classroom with peers online',
     bestFor: 'Interactive peer practice & structured cohorts',
+    batchSize: 'Small interactive peer batch for active speaking time',
+    paceAndFlexibility: 'Fixed weekday morning, evening & weekend schedules',
+    revisionAccess: 'Session recordings unlocked for missed-class & weekend review',
     highlights: [
-      'Real-time group discussions and partner speaking drills',
-      'Morning, evening, and weekend schedule flexibility',
-      'Recorded class access for convenient revision anytime',
+      'Lively partner dialogues and real-time group speaking exercises',
+      'Flexible morning, evening, and weekend cohort timings',
+      'Full session recordings saved for effortless weekend revision',
     ],
   },
   {
@@ -297,15 +474,18 @@ export const TRAINING_MODES: TrainingModeItem[] = [
     number: '03',
     title: 'Corporate Group Training',
     description:
-      'Cost-effective and customised instructor-led training for corporate teams and enterprises.',
-    ctaLabel: 'Explore Corporate Training',
+      'Equip cross-border teams with industry-specific fluency, client etiquette, and measurable milestone reporting.',
+    ctaLabel: 'Request Corporate Proposal',
     image: MEDIA_ASSETS.courseSpanishStudy,
     imageAlt: 'Corporate team members participating in a guided online language training session',
     bestFor: 'Global teams, MNCs & cross-border projects',
+    batchSize: 'Custom department cohorts (5–20 team members)',
+    paceAndFlexibility: 'Tailored to shift rosters, project sprints & L&D calendars',
+    revisionAccess: 'Department milestone progress reports & recorded libraries',
     highlights: [
-      'Curriculum tailored to business communication and client etiquette',
-      'Flexible online or onsite delivery for distributed teams',
-      'Periodic progress reports and attendance summaries for L&D teams',
+      'Custom modules for client calls, emails, and international relocation',
+      'Seamless virtual or onsite delivery for distributed enterprise teams',
+      'Structured attendance tracking and progress scorecards for L&D leads',
     ],
   },
 ];
@@ -315,12 +495,13 @@ export const CEFR_LEVELS: CEFRLevelItem[] = [
     code: 'A1',
     title: 'Beginner',
     stage: 'Foundation',
+    typicalTimeline: '6–8 Weeks',
     description:
-      'Build essential vocabulary, pronunciation, alphabet, and foundational grammar to introduce yourself and handle basic everyday exchanges.',
+      'Break the ice with confident pronunciation, everyday phrases, numbers, and foundational grammar to handle daily greetings and simple exchanges.',
     goals: [
-      'Introduce yourself and ask simple personal questions',
-      'Understand familiar daily expressions and short phrases',
-      'Navigate basic shopping, travel, and greeting scenarios',
+      'Introduce yourself and navigate basic personal conversations',
+      'Catch familiar expressions and clear everyday requests',
+      'Handle travel check-ins, shopping, and simple introductions',
     ],
     availableLanguages: ['german', 'french', 'spanish', 'italian'],
   },
@@ -328,12 +509,13 @@ export const CEFR_LEVELS: CEFRLevelItem[] = [
     code: 'A2',
     title: 'Elementary',
     stage: 'Foundation',
+    typicalTimeline: '6–8 Weeks',
     description:
-      'Expand conversational confidence to handle routine tasks, describe background and daily life, and understand straightforward texts.',
+      'Move past scripted phrases into spontaneous daily conversation—describing your routine, background, past experiences, and immediate plans.',
     goals: [
-      'Communicate in routine work, travel, and family situations',
-      'Describe past experiences, immediate needs, and plans',
-      'Read short messages, schedules, and practical notices',
+      'Communicate comfortably in routine work and neighbourhood situations',
+      'Share past stories, preferences, and future weekend plans',
+      'Read everyday notices, short emails, and travel schedules',
     ],
     availableLanguages: ['german', 'french', 'spanish', 'italian'],
   },
@@ -341,12 +523,13 @@ export const CEFR_LEVELS: CEFRLevelItem[] = [
     code: 'B1',
     title: 'Intermediate',
     stage: 'Independent User',
+    typicalTimeline: '8–10 Weeks',
     description:
-      'Develop independent communication to express opinions, handle workplace or university conversations, and write connected texts.',
+      'Cross into true independence—defend opinions, handle unexpected travel or workplace scenarios, and write connected narratives.',
     goals: [
-      'Discuss work, study, travel, and personal ambitions clearly',
-      'Handle unexpected situations while living or working abroad',
-      'Understand main points of clear standard speech and articles',
+      'Discuss career ambitions, projects, and cultural topics with ease',
+      'Navigate apartments, interviews, and daily life while abroad',
+      'Follow clear standard news, workplace briefings, and articles',
     ],
     availableLanguages: ['german', 'french', 'spanish', 'italian'],
   },
@@ -354,12 +537,13 @@ export const CEFR_LEVELS: CEFRLevelItem[] = [
     code: 'B2',
     title: 'Upper Intermediate',
     stage: 'Independent User',
+    typicalTimeline: '8–12 Weeks',
     description:
-      'Achieve natural fluency for professional meetings, university coursework, technical discussions, and structured written arguments.',
+      'Speak with natural velocity in professional meetings, university lectures, and nuanced debates without pausing to translate mentally.',
     goals: [
-      'Interact smoothly and spontaneously with native speakers',
-      'Comprehend complex articles and field-specific discussions',
-      'Present clear viewpoints and detailed professional correspondence',
+      'Converse spontaneously and fluidly with native-speaking colleagues',
+      'Analyze complex reports and field-specific technical discussions',
+      'Draft persuasive proposals, cover letters, and structured arguments',
     ],
     availableLanguages: ['german', 'french', 'spanish', 'italian'],
   },
@@ -367,12 +551,13 @@ export const CEFR_LEVELS: CEFRLevelItem[] = [
     code: 'C1',
     title: 'Advanced',
     stage: 'Proficient User',
+    typicalTimeline: '10–12 Weeks',
     description:
-      'Master nuanced, accurate expression for demanding academic research, leadership roles, and high-level international integration.',
+      'Command subtle register, idiom, and executive precision for university research, leadership roles, and seamless cultural integration.',
     goals: [
-      'Express ideas fluently without obvious searching for phrasing',
-      'Understand long, demanding texts and subtle implicit meaning',
-      'Produce well-structured reports, presentations, and essays',
+      'Express nuanced ideas fluently without searching for phrasing',
+      'Decode implicit tone, humour, and complex academic texts',
+      'Author executive summaries, presentations, and analytical essays',
     ],
     availableLanguages: ['german', 'french', 'spanish', 'italian'],
   },
@@ -380,14 +565,93 @@ export const CEFR_LEVELS: CEFRLevelItem[] = [
     code: 'C2',
     title: 'Proficiency',
     stage: 'Proficient User',
+    typicalTimeline: 'Custom Pacing',
     description:
-      'Attain near-native command across spoken and written contexts, summarizing complex sources with precision and cultural fluency.',
+      'Achieve near-native command across spoken and written life—synthesizing complex sources and communicating with effortless authority.',
     goals: [
-      'Understand virtually everything heard or read with ease',
-      'Reconstruct complex arguments coherently across registers',
-      'Communicate subtle shades of meaning in formal and informal life',
+      'Understand virtually any spoken or written nuance at native speed',
+      'Reconstruct sophisticated arguments across formal and casual registers',
+      'Communicate effortlessly in high-level academic and executive settings',
     ],
     availableLanguages: ['german', 'french', 'spanish', 'italian'],
+  },
+];
+
+export const TRAINER_STANDARDS: TrainerStandardItem[] = [
+  {
+    number: '01',
+    title: 'Verified C1–C2 Specialist Faculty',
+    detail:
+      'Classes are led by seasoned foreign-language specialists vetted for grammatical rigour, authentic accent coaching, and years of classroom instruction.',
+  },
+  {
+    number: '02',
+    title: 'Speak-First Live Methodology',
+    detail:
+      'Every live 60–90 minute class balances active dialogue, listening comprehension, and real-time pronunciation correction rather than passive slide reading.',
+  },
+  {
+    number: '03',
+    title: 'Structured Pre-Enrolment Placement',
+    detail:
+      'Prior learners receive a complimentary 1-on-1 level check with our faculty coordinator so you join at your true CEFR stage instead of repeating basics.',
+  },
+  {
+    number: '04',
+    title: 'Exam-Pattern Mock Practice',
+    detail:
+      'Built-in module quizzes, audio comprehension tasks, and mock interview prompts prepare you for official Goethe, TestDaF, DELF, DELE, and CILS formats.',
+  },
+];
+
+export const OFFICIAL_EXAM_BODIES: OfficialExamBody[] = [
+  {
+    name: 'Council of Europe — CEFR Framework',
+    language: 'All Languages (A1–C2)',
+    credentials: 'International Proficiency Standard',
+    description:
+      'Official European benchmark defining the A1 to C2 skill descriptors our syllabus maps to across speaking, listening, reading, and writing.',
+    url: 'https://www.coe.int/en/web/common-european-framework-reference-languages',
+  },
+  {
+    name: 'Goethe-Institut & TestDaF',
+    language: 'German Exams',
+    credentials: 'Goethe-Zertifikat · TestDaF',
+    description:
+      'Globally recognised German certification authorities for student visas, university admission in Germany, and skilled work permits.',
+    url: 'https://www.goethe.de/',
+  },
+  {
+    name: 'France Éducation international',
+    language: 'French Exams',
+    credentials: 'DELF · DALF · TCF',
+    description:
+      'Official French Ministry of Education diplomas (DELF/DALF) and proficiency assessments recognised worldwide and for Canadian mobility.',
+    url: 'https://www.france-education-international.fr/',
+  },
+  {
+    name: 'Instituto Cervantes',
+    language: 'Spanish Exams',
+    credentials: 'DELE · SIELE',
+    description:
+      'Official Spanish diplomas administered on behalf of Spain’s Ministry of Education and Vocational Training across A1–C2.',
+    url: 'https://www.cervantes.es/',
+  },
+  {
+    name: 'Università per Stranieri di Siena',
+    language: 'Italian Exams',
+    credentials: 'CILS Certification',
+    description:
+      'Official Italian language proficiency certification recognised by Italian universities, employers, and residency authorities.',
+    url: 'https://www.unistrasi.it/',
+  },
+  {
+    name: 'TestDaF-Institut',
+    language: 'Academic German',
+    credentials: 'University Entrance Exam',
+    description:
+      'High-stakes academic German exam accepted by every university and research institution across Germany.',
+    url: 'https://www.testdaf.de/',
   },
 ];
 
@@ -395,61 +659,61 @@ export const FEATURES: FeatureItem[] = [
   {
     number: '01',
     title: 'Flexible Learning Schedule',
-    description: 'Balance learning with professional and personal commitments.',
+    description: 'Early mornings, late evenings, or weekends—engineered to fit real workweeks.',
     iconName: 'CalendarClock',
   },
   {
     number: '02',
     title: 'Certified Expert Trainers',
-    description: 'Learn with experienced language professionals.',
+    description: 'Learn directly from seasoned linguists who coach pronunciation and fluency.',
     iconName: 'Award',
   },
   {
     number: '03',
     title: 'Interactive Live Classes',
-    description: 'Participate in real-time virtual sessions.',
+    description: 'Zero passive lectures—speak, listen, and react in real-time virtual rooms.',
     iconName: 'Video',
   },
   {
     number: '04',
     title: 'Comprehensive Study Materials',
-    description: 'Use e-books, audio lessons, practice exercises, and videos.',
+    description: 'Curated e-books, audio drills, worksheets, and revision videos included.',
     iconName: 'BookOpen',
   },
   {
     number: '05',
     title: 'Four Language Skills',
-    description: 'Develop speaking, listening, reading, and writing.',
+    description: 'Balanced training across speaking, listening, reading, and writing.',
     iconName: 'MessageSquare',
   },
   {
     number: '06',
-    title: 'Affordable and Accessible Learning',
-    description: 'Learn from home or office.',
+    title: 'Transparent Fee & Batch Counselling',
+    description: 'Clear schedule, duration, and batch options shared before you enrol—no surprises.',
     iconName: 'Globe',
   },
   {
     number: '07',
     title: 'Cultural Insights and Practice',
-    description: 'Understand the cultural context of language communication.',
+    description: 'Master etiquette, tone, and real expressions behind the grammar rules.',
     iconName: 'Compass',
   },
   {
     number: '08',
     title: 'Progress Tracking and Assessments',
-    description: 'Use quizzes, assignments, and progress reports.',
+    description: 'Weekly quizzes, feedback assignments, and milestone progress reports.',
     iconName: 'BarChart3',
   },
   {
     number: '09',
     title: 'Certificate of Completion',
-    description: 'Receive a course completion certificate after successful completion.',
+    description: 'Earn an official Prizma Academy completion certificate for your portfolio.',
     iconName: 'FileCheck',
   },
   {
     number: '10',
     title: 'Global Community and Networking',
-    description: 'Connect with learners and expand cultural understanding.',
+    description: 'Practice alongside ambitious peers bound for global universities and roles.',
     iconName: 'Users',
   },
 ];
@@ -457,88 +721,88 @@ export const FEATURES: FeatureItem[] = [
 export const BENEFITS: BenefitItem[] = [
   {
     category: 'Career & Mobility',
-    title: 'Career Opportunities',
+    title: 'International Career Edge',
     description:
-      'Develop language skills that can support international career opportunities.',
+      'Stand out to multinational recruiters and qualify for global roles in engineering, IT, healthcare, and consulting.',
   },
   {
     category: 'Everyday Fluency',
-    title: 'Better Communication',
+    title: 'Real-World Connection',
     description:
-      'Communicate with people from different language and cultural backgrounds.',
+      'Move beyond tourist phrases to build genuine friendships and clear dialogue across cultures.',
   },
   {
     category: 'Global Perspective',
-    title: 'Cultural Awareness',
+    title: 'Deep Cultural Fluency',
     description:
-      'Explore different cultures and understand global perspectives.',
+      'Read cinema, literature, workplace norms, and humour the way locals actually experience them.',
   },
   {
     category: 'Higher Education',
-    title: 'Study Abroad',
+    title: 'Study Abroad Readiness',
     description:
-      'Build language proficiency for academic goals and international education.',
+      'Meet university language thresholds smoothly for German, French, Spanish, and Italian campuses.',
   },
   {
     category: 'World Travel',
-    title: 'Travel with Confidence',
+    title: 'Fearless Exploration',
     description:
-      'Improve communication during international travel.',
+      'Navigate trains, cafés, neighbourhoods, and local conversations abroad with total ease.',
   },
   {
     category: 'Workplace Poise',
-    title: 'Professional Confidence',
+    title: 'Executive Confidence',
     description:
-      'Develop confidence in professional and everyday conversations.',
+      'Lead client introductions, presentations, and everyday stand-ups without second-guessing your words.',
   },
 ];
 
 export const PROCESS_STEPS: ProcessStepItem[] = [
   {
     number: '01',
-    title: 'Share Your Learning Goals',
-    description: 'Tell us which language you want to learn and why.',
+    title: 'Share Your Target',
+    description: 'Tell us whether you’re aiming for work abroad, university admission, or personal fluency.',
     iconName: 'Target',
   },
   {
     number: '02',
-    title: 'Choose Your Language',
-    description: 'Explore German, French, Spanish, or Italian.',
-    iconName: 'Globe2',
+    title: 'Book a Free Demo',
+    description: 'Attend a live demo session to experience our trainer interaction before committing.',
+    iconName: 'PlayCircle',
   },
   {
     number: '03',
-    title: 'Select Your Level',
-    description: 'Identify your current proficiency or start with beginner training.',
+    title: 'Pinpoint Your Level',
+    description: 'Start cleanly at A1 Beginner or place directly into A2–C2 with a quick check.',
     iconName: 'Layers',
   },
   {
     number: '04',
-    title: 'Choose Your Training Mode',
-    description: 'Select focused 1-to-1, live virtual, or corporate group training.',
+    title: 'Pick Your Format & Slot',
+    description: 'Choose Focused 1-to-1, Live Virtual batches, or Corporate coaching in your ideal time zone.',
     iconName: 'Laptop',
   },
   {
     number: '05',
-    title: 'Start Learning',
-    description: 'Attend structured classes with trainer guidance and practice.',
-    iconName: 'PlayCircle',
+    title: 'Speak From Day One',
+    description: 'Join live interactive classes packed with guided dialogue, audio, and trainer feedback.',
+    iconName: 'Globe2',
   },
   {
     number: '06',
-    title: 'Track Your Progress',
-    description: 'Strengthen your language skills through assignments, assessments, and revision.',
+    title: 'Measure Every Milestone',
+    description: 'Cement fluency through structured assessments, revision recordings, and completion certification.',
     iconName: 'TrendingUp',
   },
 ];
 
 export const GERMAN_HIGHLIGHT_INFO = [
-  'Live interactive sessions with experienced German trainers',
-  'Flexible morning, evening, or weekend schedules where available',
-  'Recorded sessions for convenient revision between classes',
-  'Structured study materials, audio exercises, and practice sheets',
-  'Practical conversation exercises for daily and professional scenarios',
-  'Guided German examination preparation aligned with CEFR milestones',
+  'Live interactive classes led by experienced German specialists',
+  'Flexible morning, evening, or weekend schedules built around work',
+  'Full session recordings unlocked for stress-free revision',
+  'Structured e-books, listening drills, and printable practice sheets',
+  'Real conversation simulations for relocation, interviews, and daily life',
+  'Targeted exam preparation aligned with CEFR A1–C2 milestones',
 ];
 
 export const BLOG_ARTICLES: BlogArticle[] = [
@@ -546,6 +810,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'german-working-professionals',
     title: 'German Language Course Online: Flexible Learning for Working Professionals',
     category: 'German Language',
+    readTime: '5 min read',
     excerpt:
       'How structured evening, weekend, and 1-to-1 online German classes help full-time professionals build CEFR fluency without disrupting work commitments.',
     summaryPoints: [
@@ -559,10 +824,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     id: 'best-way-learn-german-india',
-    title: 'Best Way to Learn German Online in India: Complete Guide',
+    title: 'Best Way to Learn German Online in India: Complete CEFR & Exam Guide',
     category: 'Learning Guide',
+    readTime: '6 min read',
     excerpt:
-      'A practical roadmap to selecting the right CEFR level, balancing all four language skills, and preparing effectively for international recognition.',
+      'A practical roadmap to selecting the right CEFR level, balancing all four language skills, and preparing effectively for Goethe, TestDaF, and TELC exams.',
     summaryPoints: [
       'Why live trainer feedback accelerates pronunciation and grammar accuracy over passive apps.',
       'How to combine e-books, audio drills, and live conversation for balanced skill growth.',
@@ -574,14 +840,15 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     id: 'french-language-career-potential',
-    title: 'Maximize Your Career Potential: How French Language Skills Pay Off',
+    title: 'Maximize Your Career Potential: French for Multinational Roles & Canadian PR',
     category: 'French Language',
+    readTime: '5 min read',
     excerpt:
-      'Discover how structured French communication opens doors across multinational teams, diplomacy, global hospitality, and international mobility.',
+      'Discover how structured French communication opens doors across multinational teams, Canadian TEF pathways, diplomacy, and global hospitality.',
     summaryPoints: [
       'Key sectors in India and abroad that value bilingual French–English professionals.',
       'Progressing systematically from A1 basics to B2 workplace conversation confidence.',
-      'Integrating cultural nuance into professional emails and client meetings.',
+      'Integrating cultural nuance into professional emails, interviews, and client meetings.',
     ],
     image: MEDIA_ASSETS.courseFrenchStudy,
     imageAlt: 'Professional taking French notes during an online training session',
@@ -591,6 +858,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     id: 'mistakes-avoid-german-abroad',
     title: 'Mistakes to Avoid When Learning German for Study or Work Abroad',
     category: 'Study Abroad',
+    readTime: '4 min read',
     excerpt:
       'Avoid the most common pitfalls—from skipping speaking practice early to underestimating level timelines before university or visa deadlines.',
     summaryPoints: [
@@ -633,13 +901,13 @@ export const FAQS: FAQItem[] = [
     id: 'faq-5',
     question: 'What German levels are available?',
     answer:
-      'We offer the full six-level CEFR German pathway: A1 (Beginner), A2 (Elementary), B1 (Intermediate), B2 (Upper Intermediate), C1 (Advanced), and C2 (Proficiency), alongside structured exam preparation.',
+      'We offer the full six-level CEFR German pathway: A1 (Beginner), A2 (Elementary), B1 (Intermediate), B2 (Upper Intermediate), C1 (Advanced), and C2 (Proficiency), alongside structured Goethe, TestDaF, and TELC exam preparation.',
   },
   {
     id: 'faq-6',
-    question: 'Are flexible class timings available?',
+    question: 'How long does each CEFR level typically take, and how are fees structured?',
     answer:
-      'Yes. Depending on your chosen language and delivery mode, you can opt for morning, afternoon, evening, or weekend slots—or arrange custom dates and times through Focused 1-to-1 Training.',
+      'Foundation levels (A1 and A2) typically span 6–8 weeks, while Intermediate stages (B1 and B2) span 8–12 weeks depending on whether you select small-group batches or accelerated 1-to-1 coaching. Our academic counsellors share transparent level fees, upcoming batch dates, and instalment options during your free counselling call—with zero hidden costs.',
   },
   {
     id: 'faq-7',
@@ -657,13 +925,13 @@ export const FAQS: FAQItem[] = [
     id: 'faq-9',
     question: 'Will students receive a completion certificate?',
     answer:
-      'Yes. After successfully completing your course and assessments, you receive a Prizma Academy Course Completion Certificate. Please note that external certification exams such as Goethe, TestDaF, and TELC are administered and awarded separately by those official examining bodies; our training helps prepare you for them.',
+      'Yes. After successfully completing your course and assessments, you receive a Prizma Academy Course Completion Certificate. External certification exams such as Goethe, TestDaF, TELC, DELF, DELE, and CILS are administered and awarded separately by those official examining bodies; our training helps prepare you for them.',
   },
   {
     id: 'faq-10',
-    question: 'How can I book a demo?',
+    question: 'How can I book a free demo or get course counselling?',
     answer:
-      'You can book a demo in under a minute using the Course Finder right below our hero section, by clicking the "Book a Demo" button in the navigation bar, or by calling or messaging our team directly on +91 9538 608 484.',
+      'You can book a free live demo or counselling session in under a minute using the "Book a Free Demo" button, our Interactive Course Finder, or by messaging/calling our Dr. Shivaram Karanth Nagar, Bengaluru admissions desk on WhatsApp at +91 9538 608 484.',
   },
 ];
 
