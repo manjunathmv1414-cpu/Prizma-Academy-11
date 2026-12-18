@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { ArrowRight, ExternalLink, MessageCircle, Play } from 'lucide-react';
+import { MEDIA_ASSETS, MEDIA_DIMENSIONS } from '../data/mediaAssets';
 import { buildWhatsAppUrl } from '../data/prizmaData';
 
 interface SuccessVideoItem {
   id: string;
   number: string;
+  studentName: string;
   label: string;
   title: string;
   description: string;
+  poster: string;
   shortUrl: string;
 }
 
@@ -15,28 +18,34 @@ const SUCCESS_VIDEOS: SuccessVideoItem[] = [
   {
     id: '6gxjWV3hUwo',
     number: '01',
-    label: 'Working Professional Track',
-    title: 'Confidence Beyond Textbooks',
+    studentName: 'Harshith',
+    label: 'German A1 Graduate',
+    title: 'Harshith — German A1 Story',
     description:
-      'See how live speaking drills and flexible slots fit seamlessly around demanding office hours.',
+      'Completed German A1 with live speaking drills, structured worksheets, and trainer mentorship.',
+    poster: MEDIA_ASSETS.shortHarshithThumb,
     shortUrl: 'https://youtube.com/shorts/6gxjWV3hUwo',
   },
   {
     id: 'cdN9ieEvWJU',
     number: '02',
-    label: 'CEFR Milestone Progress',
-    title: 'Turning German Ambitions Real',
+    studentName: 'Monika',
+    label: 'German A1 Graduate',
+    title: 'Monika — German A1 Story',
     description:
-      'From structured A1 fundamentals to natural real-world fluency guided by specialist trainers.',
+      'From foundational grammar to speaking confidence through interactive live sessions.',
+    poster: MEDIA_ASSETS.shortMonikaThumb,
     shortUrl: 'https://youtube.com/shorts/cdN9ieEvWJU',
   },
   {
     id: 'DUJKNl6rE9E',
     number: '03',
-    label: 'Live Batch Mentorship',
-    title: 'Focused Guidance That Sticks',
+    studentName: 'Anubhuthi',
+    label: 'German A1 Graduate',
+    title: 'Anubhuthi — German A1 Story',
     description:
-      'Discover how interactive classes, study kits, and revision recordings keep learners on track.',
+      'Built practical German skills with flexible live classes and supportive revision resources.',
+    poster: MEDIA_ASSETS.shortAnubhuthiThumb,
     shortUrl: 'https://youtube.com/shorts/DUJKNl6rE9E',
   },
 ];
@@ -47,7 +56,6 @@ interface SuccessVideosSectionProps {
 
 export function SuccessVideosSection({ onBookDemo }: SuccessVideosSectionProps) {
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const [failedThumbs, setFailedThumbs] = useState<Record<string, boolean>>({});
 
   const whatsappUrl = buildWhatsAppUrl(
     'Hi Prizma Academy, I just watched the German learner success stories. Please share details for your next German batch.'
@@ -99,19 +107,18 @@ export function SuccessVideosSection({ onBookDemo }: SuccessVideosSectionProps) 
           </div>
         </div>
 
-        {/* 3 Stylish Portrait 9:16 Video Showcase Cards */}
+        {/* 3 Clean Portrait 9:16 Video Showcase Cards */}
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
           {SUCCESS_VIDEOS.map((video) => {
             const isPlaying = playingId === video.id;
-            const thumbFailed = Boolean(failedThumbs[video.id]);
 
             return (
               <article
                 key={video.id}
-                className="group bg-[#23194D] rounded-2xl border border-white/12 hover:border-[#C5F42D]/60 transition-colors duration-200 overflow-hidden flex flex-col shadow-[0_20px_42px_-16px_rgba(10,6,28,0.55)]"
+                className="group bg-[#23194D] rounded-2xl border border-white/15 hover:border-[#C5F42D]/65 transition-colors duration-200 overflow-hidden flex flex-col shadow-[0_20px_42px_-16px_rgba(10,6,28,0.55)]"
               >
-                {/* 9:16 Vertical Shorts Stage */}
-                <div className="relative aspect-[9/16] w-full bg-gradient-to-br from-[#23194D] via-[#161032] to-[#5B2EEA]/45 overflow-hidden">
+                {/* Unobstructed 9:16 Vertical Branded Poster Stage */}
+                <div className="relative aspect-[9/16] w-full bg-[#161032] overflow-hidden">
                   {isPlaying ? (
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
@@ -125,83 +132,65 @@ export function SuccessVideosSection({ onBookDemo }: SuccessVideosSectionProps) 
                       type="button"
                       onClick={() => setPlayingId(video.id)}
                       aria-label={`Play video: ${video.title}`}
-                      className="relative w-full h-full text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5F42D]"
+                      className="relative block w-full h-full cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C5F42D]"
                     >
-                      {!thumbFailed && (
-                        <img
-                          src={`https://i.ytimg.com/vi/${video.id}/hq720.jpg`}
-                          alt={`${video.title} video thumbnail`}
-                          width={720}
-                          height={1280}
-                          loading="lazy"
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setFailedThumbs((prev) => ({
-                              ...prev,
-                              [video.id]: true,
-                            }))
-                          }
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                        />
-                      )}
+                      <img
+                        src={video.poster}
+                        alt={`${video.studentName} successfully completed A1 German course at Prizma Academy`}
+                        width={MEDIA_DIMENSIONS.shortPoster.width}
+                        height={MEDIA_DIMENSIONS.shortPoster.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300"
+                      />
 
-                      {/* Contrast Scrim */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#161032]/92 via-[#161032]/25 to-[#161032]/40" />
-
-                      {/* Top Chapter Number */}
-                      <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                        <span className="font-display text-xs font-extrabold text-[#161032] bg-[#C5F42D] px-2.5 py-1 rounded-md tabular-nums">
-                          {video.number}
-                        </span>
-                        <span className="text-[11px] font-semibold text-white/90 bg-[#161032]/75 backdrop-blur-xs px-2.5 py-1 rounded-md">
-                          {video.label}
-                        </span>
-                      </div>
-
-                      {/* Center Crisp Play Button */}
+                      {/* Subtle Hover Scrim + Clean Play Button (Never blocks face or student banner) */}
                       <span
-                        className="absolute inset-0 flex items-center justify-center"
+                        className="absolute inset-0 bg-[#161032]/0 group-hover:bg-[#161032]/18 transition-colors duration-200 flex items-center justify-center"
                         aria-hidden="true"
                       >
-                        <span className="w-16 h-16 rounded-full bg-[#5B2EEA] group-hover:bg-[#C5F42D] text-white group-hover:text-[#161032] border-2 border-white/30 group-hover:border-[#C5F42D] flex items-center justify-center shadow-[0_12px_30px_rgba(22,16,50,0.65)] transition-all duration-200 group-hover:scale-110">
+                        <span className="w-14 h-14 rounded-full bg-[#5B2EEA]/92 group-hover:bg-[#C5F42D] text-white group-hover:text-[#161032] border-2 border-white/80 group-hover:border-[#161032] flex items-center justify-center shadow-[0_10px_28px_rgba(22,16,50,0.5)] transition-all duration-200 opacity-0 group-hover:opacity-100 scale-95 group-hover:scale-100">
                           <Play className="w-6 h-6 ml-0.5 fill-current" />
                         </span>
                       </span>
-
-                      {/* Bottom Caption Overlay */}
-                      <div className="absolute bottom-0 inset-x-0 p-5">
-                        <h3 className="font-display text-lg font-bold text-white leading-snug">
-                          {video.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs text-white/80 leading-relaxed">
-                          {video.description}
-                        </p>
-                      </div>
                     </button>
                   )}
                 </div>
 
-                {/* Compact Footer Action Row */}
-                <div className="px-5 py-3.5 bg-[#161032]/65 border-t border-white/10 flex items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setPlayingId(video.id)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C5F42D] hover:underline cursor-pointer whitespace-nowrap"
-                  >
-                    <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
-                    <span>{isPlaying ? 'Playing Here' : 'Play Video'}</span>
-                  </button>
+                {/* Clean Caption & Action Strip Below Poster */}
+                <div className="p-5 flex-1 flex flex-col justify-between bg-[#23194D] border-t border-white/10">
+                  <div>
+                    <p className="text-[11px] font-bold text-[#C5F42D] tabular-nums">
+                      {video.number} · {video.label}
+                    </p>
+                    <h3 className="font-display text-base font-bold text-white mt-1 leading-snug">
+                      {video.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-white/75 leading-relaxed">
+                      {video.description}
+                    </p>
+                  </div>
 
-                  <a
-                    href={video.shortUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap"
-                  >
-                    <span>YouTube</span>
-                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
+                  <div className="mt-4 pt-3.5 border-t border-white/12 flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setPlayingId(video.id)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#C5F42D] hover:bg-[#B4E619] text-[#161032] text-xs font-extrabold transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                      <span>{isPlaying ? 'Playing Now' : 'Watch Video'}</span>
+                    </button>
+
+                    <a
+                      href={video.shortUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <span>YouTube</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </article>
             );
